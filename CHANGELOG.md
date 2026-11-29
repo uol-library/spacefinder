@@ -21,6 +21,10 @@ theme (for Leeds, in
 - Example datasets (`cafes` and `trees`) in `examples/`, used by the tests.
 - `matchFilter` in dataset modules, for filters that classes can't express,
   such as "open now".
+- A dataset whose folder isn't in the build (for example, excluded with
+  `exclude:` in `_config.yml`) is left out of the app, so a site can keep
+  datasets that aren't ready out of its production build. The first one
+  left becomes the default.
 - `filters.json` is optional, and `filters: false` on a dataset stops the
   app requesting it.
 - **Routing:** `routing` in `_data/config.yml` chooses hash URLs

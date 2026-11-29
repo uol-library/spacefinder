@@ -46,16 +46,14 @@ function serve(dir, port) {
 /* the origins of the page embedding the "none" build: one allowed in its config, one not */
 const EMBED_PORT = 4104, OTHER_PORT = 4105;
 
-/* builds the three versions from a copy of the repo, with a route alias (tree: trees) added, no trees/filters.json, and routing set for each */
+/* builds the three versions from a copy of the repo, with a route alias (tree: trees) added, a dataset with no folder (unbuilt), no trees/filters.json, and routing set for each */
 function build() {
     fs.mkdirSync(ROOT, { recursive: true });
     const src = path.join(ROOT, 'src');
     execFileSync('rsync', ['-a', '--delete', '--exclude=.git', '--exclude=_site', '--exclude=node_modules', '--exclude=vendor', '--exclude=_tests', '--exclude=.jekyll-cache', REPO + '/', src + '/'], { stdio: 'inherit' });
     const config = path.join(src, '_data', 'config.yml');
-    const original = fs.readFileSync(config, 'utf8') + '
-routeAliases:
-  tree: trees
-';
+    /* a third dataset with no folder, as if excluded from the build, which the app should leave out */
+    const original = fs.readFileSync(config, 'utf8').replace(/^datasources:\n/m, 'datasources:\n  - key: "unbuilt"\n    label: "Not in the build"\n    icon: "icon-views"\n') + '\nrouteAliases:\n  tree: trees\n';
     /* the trees dataset is built without filters.json, to test a dataset without filters */
     fs.rmSync(path.join(src, 'examples', 'trees', 'filters.json'));
     for (const out of ['hash', 'history', 'none']) {
@@ -127,6 +125,8 @@ async function run(mode, port) {
     try {
         await b.goto(base);
         check(mode, 'home page loads cafés', await ready(6), JSON.stringify(await st()));
+        const sources = await b.evaluate(`spacefinderAPI.getDataSources ? spacefinderAPI.getDataSources().map(d => d.key).join() : [...document.querySelectorAll('#datasources [data-datasource]')].map(e => e.dataset.datasource).join()`);
+        check(mode, 'a dataset whose folder is not in the build is left out', sources === 'cafes,trees', sources);
 
         // select a place from the list
         const first = await b.evaluate(`document.querySelector('.list-place .place-title').dataset.slug`);

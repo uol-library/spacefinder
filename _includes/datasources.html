@@ -1,0 +1,20 @@
+{%- comment -%}
+    Sets sfDataSources to the datasets from _data/config.yml whose data.json
+    is in the build, in the same order. A dataset is left out if its folder
+    is excluded (exclude: in _config.yml), so a site can keep datasets that
+    aren't ready out of one build (e.g. production) and in another (e.g.
+    development, with a different exclude: list in its own config file).
+    Outputs nothing, and only works the list out once per page.
+{%- endcomment -%}
+{%- unless sfDataSources -%}
+    {%- assign sfDataDir = site.data.config.dataDir | default: "assets/data/" -%}
+    {%- assign sfDataFiles = site.static_files | where: "name", "data.json" | map: "path" -%}
+    {%- assign sfDataSources = "" | split: "" -%}
+    {%- for ds in site.data.config.datasources -%}
+        {%- assign sfDataFile = "/" | append: sfDataDir | append: ds.key | append: "/data.json" -%}
+        {%- if sfDataFiles contains sfDataFile -%}
+            {%- assign sfOne = site.data.config.datasources | where: "key", ds.key -%}
+            {%- assign sfDataSources = sfDataSources | concat: sfOne -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endunless -%}

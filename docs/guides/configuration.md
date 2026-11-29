@@ -134,6 +134,27 @@ its own.
 
 See [Adding a dataset](adding-a-dataset.html) for what goes in each folder.
 
+A dataset is left out of the app if its `data.json` isn't in the build, so
+datasets that aren't ready can be kept out of one build and shown in another
+by excluding their folders. For example, to show a dataset on a development
+server but not the live site, exclude it in `_config.yml`:
+
+```yaml
+exclude:
+  - assets/data/trees
+```
+
+and give the development build its own config file, with an `exclude:` list
+that doesn't include it (Jekyll replaces lists rather than merging them, so
+repeat the other entries):
+
+```bash
+bundle exec jekyll build --config _config.yml,_config_dev.yml
+```
+
+The first dataset in the build is the default, so the order in
+`datasources` still applies to the datasets that are left.
+
 ## Top bar
 
 The top bar has the Spacefinder logo at one end and the site's logo at the

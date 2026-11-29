@@ -43,17 +43,18 @@ export const spacefinder = {
 
     /* data related config */
     data: {},
-    /* datasets, from _data/config.yml - the first is the default */
-    dataSources: {{ site.data.config.datasources | jsonify }},
-    defaultDataSource: {{ site.data.config.datasources[0].key | jsonify }},
+    /* datasets, from _data/config.yml, leaving out any whose folder isn't in the build (see datasources.html) - the first is the default */
+    {%- include datasources.html %}
+    dataSources: {{ sfDataSources | jsonify }},
+    defaultDataSource: {{ sfDataSources[0].key | jsonify }},
     /* set from the URL by routing.mjs before the data is loaded */
-    currentDataSource: {{ site.data.config.datasources[0].key | jsonify }},
+    currentDataSource: {{ sfDataSources[0].key | jsonify }},
     /* relative to the page's origin, so the dataset modules import the same copy of this module as main.js */
     dataDir: '{{ site.baseurl }}/{{ site.data.config.dataDir | default: "assets/data/" }}',
     /* each dataset's overlays (see overlays.mjs): the .geojson files in its data folder, relative to dataDir */
     {%- assign sfDataDir = site.data.config.dataDir | default: "assets/data/" %}
     overlayFiles: {
-    {%- for ds in site.data.config.datasources %}
+    {%- for ds in sfDataSources %}
         {%- assign sfPrefix = "/" | append: sfDataDir | append: ds.key | append: "/data/" %}
         {{ ds.key | jsonify }}: [
         {%- for f in site.static_files %}
