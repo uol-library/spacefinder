@@ -64,8 +64,10 @@ export const spacefinder = {
     },
     /* path of the site, which routes (e.g. spaces/1915) are added to */
     basePath: '{{ site.baseurl }}/',
+    /* ?embed in the URL: the app is in another page's iframe, so the top bar and footer are hidden (see head.html) and routing is "none" */
+    embedded: new URLSearchParams( window.location.search ).has( 'embed' ),
     /* "history" for URLs like /spaces/1915, "hash" for URLs like /#/spaces/1915, "none" to leave the URL alone */
-    routing: {{ site.data.config.routing | default: "hash" | jsonify }},
+    routing: new URLSearchParams( window.location.search ).has( 'embed' ) ? 'none' : {{ site.data.config.routing | default: "hash" | jsonify }},
     /* old first parts of routes, and what replaces them, e.g. { "space": "spaces" } */
     routeAliases: {{ site.data.config.routeAliases | jsonify }} || {},
     /* origins of pages which can embed the app in an iframe and use it with postMessage (see embed.mjs) */

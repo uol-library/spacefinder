@@ -24,6 +24,9 @@ import { switchDataSource, selectPlace, deselectPlaces } from './places.mjs';
 
 const log = getLogger( 'routing' );
 
+/* whether the first route has been read from the URL (see restoreRoute) */
+let initialRouteRestored = false;
+
 restoreRoute();
 spacefinder.currentDataSource = getRouteDataSource( getRoute() );
 setDataSourceNames();
@@ -57,16 +60,32 @@ function getRouteDataSource( route ) {
 
 /**
  * Puts the URL into the current form before anything else uses it:
- * - a path passed on by 404.html (?route=...) when using history routing
+ * - a path passed on by 404.html (?route=...) when using history routing,
+ *   or the first route given with ?route=... when using "none" routing
  * - hash URLs (#/...) when using history routing, e.g. from old links
+ * - with ?embed, the route in a history or hash URL (/spaces/1915?embed or
+ *   /?embed#/spaces/1915), as embedding uses "none" routing
  * - routes starting with a key in spacefinder.routeAliases, which is
  *   replaced by its value (e.g. space/1915 becomes spaces/1915)
  */
 function restoreRoute() {
+    /* with "none" routing the URL never changes, so it only gives the first route */
+    if ( spacefinder.routing === 'none' ) {
+        if ( initialRouteRestored ) {
+            return;
+        }
+        initialRouteRestored = true;
+    }
     let params = new URLSearchParams( window.location.search );
     let route = null;
     if ( params.has( 'route' ) ) {
         route = params.get( 'route' );
+    } else if ( spacefinder.embedded && window.location.pathname.length > spacefinder.basePath.length && window.location.pathname.indexOf( spacefinder.basePath ) === 0 ) {
+        /* a history URL with ?embed added, e.g. /spaces/1915?embed */
+        route = decodeURIComponent( window.location.pathname.slice( spacefinder.basePath.length ) );
+    } else if ( spacefinder.embedded && window.location.hash.indexOf( '#/' ) === 0 ) {
+        /* a hash URL with ?embed added, e.g. /?embed#/spaces/1915 */
+        route = window.location.hash.slice( 2 );
     } else if ( spacefinder.routing === 'history' && window.location.hash.indexOf( '#/' ) === 0 ) {
         route = window.location.hash.slice( 2 );
     }

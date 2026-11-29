@@ -52,7 +52,10 @@ function build() {
     const src = path.join(ROOT, 'src');
     execFileSync('rsync', ['-a', '--delete', '--exclude=.git', '--exclude=_site', '--exclude=node_modules', '--exclude=vendor', '--exclude=_tests', '--exclude=.jekyll-cache', REPO + '/', src + '/'], { stdio: 'inherit' });
     const config = path.join(src, '_data', 'config.yml');
-    const original = fs.readFileSync(config, 'utf8') + '\nrouteAliases:\n  tree: trees\n';
+    const original = fs.readFileSync(config, 'utf8') + '
+routeAliases:
+  tree: trees
+';
     /* the trees dataset is built without filters.json, to test a dataset without filters */
     fs.rmSync(path.join(src, 'examples', 'trees', 'filters.json'));
     for (const out of ['hash', 'history', 'none']) {
@@ -384,6 +387,20 @@ async function run(mode, port) {
         await ready(5); await b.waitFor(`document.querySelector('.list-place.active') !== null`);
         s = await st();
         check(mode, 'route alias #/tree/copper-beech', s.active === 'copper-beech' && s.url === urlOf('trees/copper-beech'), JSON.stringify(s));
+
+        // ?embed: no top bar or footer, the route in the URL is the first one, and selecting places leaves the URL alone
+        const embedUrl = mode === 'history' ? base + 'trees/copper-beech?embed' : base + '?embed#/trees/copper-beech';
+        await b.goto(embedUrl);
+        await ready(5); await b.waitFor(`document.querySelector('.list-place.active') !== null`);
+        const bars = await b.evaluate(`[ '#top-bar', '#footer-bar' ].map(id => getComputedStyle(document.querySelector(id)).display).join()`);
+        s = await st();
+        check(mode, '?embed hides the top bar and footer and shows the route in the URL', bars === 'none,none' && s.active === 'copper-beech', JSON.stringify({ ...s, bars }));
+        // (with history routing, this test server sends 404.html, like GitHub Pages, which redirects to /?embed=&route=...)
+        const embedLength = await b.evaluate(`history.length`);
+        const embedLanded = s.url;
+        await b.evaluate(`document.querySelectorAll('.list-place .place-title')[1].click()`); await sleep(600);
+        s = await st();
+        check(mode, '?embed: selecting a place leaves the URL and history alone', s.active !== 'copper-beech' && s.active !== null && s.url === embedLanded && await b.evaluate(`history.length`) === embedLength, JSON.stringify({ ...s, embedLanded }));
     } catch (e) {
         check(mode, 'test script stopped', false, e.message);
     } finally {
@@ -418,6 +435,10 @@ async function runNone(port) {
         await ready(5); await b.waitFor(`document.querySelector('.list-place.active') !== null`);
         s = await st();
         check(mode, '?route= gives the first route', s.active === 'copper-beech', JSON.stringify(s));
+        await b.evaluate(`document.querySelector('#datasources a[data-datasource="cafes"]').click()`);
+        await ready(6); await sleep(300);
+        s = await st();
+        check(mode, 'after ?route=, switching dataset stays switched', s.places === 6 && [ '', 'cafes' ].includes(await b.evaluate(`spacefinderAPI.getRoute()`)), JSON.stringify(s));
 
         // embedded in an iframe on an allowed origin
         await b.goto(`http://127.0.0.1:${EMBED_PORT}/`);

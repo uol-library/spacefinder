@@ -65,7 +65,9 @@ switching to `history`.
   places selected in the app. It is for an app embedded in another page
   (see [Embedding the app](embedding.html#in-an-iframe)). The route is kept
   by the app (the API's `getRoute()` gives it), and the first one can be
-  given in the URL, e.g. `?route=cafes/courtyard-coffee`.
+  given in the URL, e.g. `?route=cafes/courtyard-coffee`. `?embed` in the
+  URL switches to `"none"` whatever this setting is, so one site can be used
+  both on its own and in an iframe.
 
 ## Route aliases
 

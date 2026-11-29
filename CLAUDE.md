@@ -151,7 +151,7 @@ and why).
 | Command | Notes |
 |---|---|
 | `npm run serve` / `npm run build` | Jekyll (Bundler) |
-| `npm run test:routing` | Builds the site in the three routing modes into `_tests/build/` and drives headless Chrome over the DevTools protocol: 50 scenarios each for hash and history, and 9 for none (including the app in an iframe), 109 in all. Add `-- --no-build` to reuse the builds. Run it after any change to JS or templates. |
+| `npm run test:routing` | Builds the site in the three routing modes into `_tests/build/` and drives headless Chrome over the DevTools protocol: 52 scenarios each for hash and history (including `?embed`), and 10 for none (including the app in an iframe), 114 in all. Add `-- --no-build` to reuse the builds. Run it after any change to JS or templates. |
 | `npm run docs` | Regenerates `docs/api/*.md` from JSDoc with jsdoc-to-markdown. Don't edit those pages by hand. |
 | `npm run docs:serve` | Previews the docs site (Just the Docs theme). |
 

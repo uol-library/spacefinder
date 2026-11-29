@@ -10,7 +10,10 @@ layout: default
     var base = '{{ site.baseurl }}/';
     var path = window.location.pathname;
     if ( path.indexOf( base ) === 0 && path !== base ) {
-        window.location.replace( base + '?route=' + encodeURIComponent( path.slice( base.length ) ) + window.location.hash );
+        /* keep the rest of the query string, such as ?embed */
+        var params = new URLSearchParams( window.location.search );
+        params.set( 'route', path.slice( base.length ) );
+        window.location.replace( base + '?' + params.toString() + window.location.hash );
     }
 })();
 </script>

@@ -39,12 +39,17 @@ theme (for Leeds, in
   iframe (`embed: origins` in `_data/config.yml`). See
   [Embedding the app](docs/guides/embedding.md).
 - `routing: "none"`, which leaves the URL alone, for an app in an iframe.
+- `?embed` in the URL hides the top bar and footer and uses `"none"`
+  routing, so the same site can be shown on its own and in an iframe. The
+  first route can be given as `?route=`, or in a history or hash URL with
+  `?embed` added. `404.html` keeps `?embed` (and any other parameters) when
+  it redirects.
 - **Debug logging:** `getLogger( module )` logs what each module does, with
   its data, and every event the app sends. Debug mode can be switched on
   with `?sfdebug` in the URL.
 - A documentation site in `docs/`, with guides and API pages generated
   from JSDoc (`npm run docs`).
-- Browser tests (`npm run test:routing`) for both routing modes.
+- Browser tests (`npm run test:routing`) for the three routing modes and `?embed`.
 
 ### Changed
 

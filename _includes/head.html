@@ -4,6 +4,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
+    {%- comment -%}
+      ?embed in the URL: the app in another page's iframe, without the top bar
+      and the footer (see the Embedding guide). Set here, before the page is
+      drawn, so they never appear.
+    {%- endcomment %}
+    <script>if ( new URLSearchParams( window.location.search ).has( 'embed' ) ) { document.documentElement.classList.add( 'embed' ); }</script>
     {% include dc.html %}
     <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@2.0.0-alpha.1/dist/leaflet.css" integrity="sha256-P+hWJNlpL+GBSRYC7cdsDbQH91URmpDeOzLp7DbFRtE=" crossorigin="anonymous">

@@ -44,6 +44,13 @@
         }
     }
 }
+/* ?embed in the URL (see head.html): the app in another page's iframe, so the map fills it, without the top bar and footer */
+html.embed #maincontainer {
+    #top-bar,
+    #footer-bar {
+        display: none;
+    }
+}
 @media screen and (min-width: 1000px) {
     .switch-view {
         display: none;

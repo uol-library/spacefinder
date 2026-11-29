@@ -127,11 +127,36 @@ to them. `"*"` allows any page, which is safe, as the methods can only do
 what a user of the app could do, but any page could then use the app in an
 iframe and follow what its users do.
 
-[Routing](configuration.html#routing) set to `"none"` is usually best for an
-app in an iframe: otherwise each place selected in the app adds an entry to
-the browser's history, so the Back button goes back through the app before
-it leaves the page. With `"none"`, the first route can be given in the
-iframe's URL, e.g. `?route=cafes/courtyard-coffee`.
+Add `?embed` to the iframe's URL:
+
+```html
+<iframe src="https://spacefinder.example.ac.uk/?embed" allow="fullscreen geolocation"></iframe>
+```
+
+With `?embed`, the app:
+
+- hides the top bar and the footer, so the map and the panel fill the
+  iframe. The page embedding the app is then responsible for anything the
+  footer linked to, such as accessibility and privacy statements;
+- uses [routing](configuration.html#routing) `"none"`, whatever the site's
+  setting, so places selected in the app don't add entries to the browser's
+  history (otherwise the Back button would go back through the app before
+  it left the page).
+
+The same site serves both versions, so there's nothing extra to build or
+deploy. The first route can be given in the iframe's URL in any of these
+forms:
+
+- `?embed&route=cafes/courtyard-coffee`
+- `/cafes/courtyard-coffee?embed` (with history routing)
+- `/?embed#/cafes/courtyard-coffee` (with hash routing)
+
+So a link copied from the app works in an iframe once `?embed` is added to
+it. With history routing on a host that sends `404.html` for unknown paths,
+such as GitHub Pages, `404.html` keeps `?embed` when it redirects.
+
+A site can also set `routing: "none"` in `_data/config.yml`, if it's only
+ever shown in an iframe.
 
 ### Calling methods
 
@@ -142,7 +167,7 @@ to the call. The answer has the same `id`, and either the method's
 has loaded.
 
 ```html
-<iframe id="spacefinder" src="https://spacefinder.example.ac.uk/" allow="fullscreen geolocation"></iframe>
+<iframe id="spacefinder" src="https://spacefinder.example.ac.uk/?embed" allow="fullscreen geolocation"></iframe>
 <script>
 const app = document.getElementById( 'spacefinder' );
 const origin = 'https://spacefinder.example.ac.uk';
