@@ -8,7 +8,8 @@
     "docs": "node _scripts/docs.js",
     "docs:serve": "bundle exec jekyll serve -s docs -d docs/_site",
     "build": "bundle exec jekyll build",
-    "serve": "bundle exec jekyll serve --config _config.yml"
+    "serve": "bundle exec jekyll serve --config _config.yml",
+    "test:icons": "node _tests/icons.mjs"
   },
   "repository": {
     "type": "git",

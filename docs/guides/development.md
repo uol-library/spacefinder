@@ -22,6 +22,7 @@ npm install
 | `npm run serve` | builds the site and serves it at http://localhost:4000 |
 | `npm run build` | builds the site into `_site` |
 | `npm run test:routing` | runs the browser tests (see below) |
+| `npm run test:icons` | checks that the icon codes in the CSS are all in the icon font (run it after regenerating the font, which can renumber the glyphs) |
 | `npm run docs` | regenerates the [API](../api/) pages from the code |
 | `npm run docs:serve` | serves this documentation site locally |
 

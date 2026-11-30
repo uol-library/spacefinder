@@ -454,7 +454,7 @@ function onGeoLocationFound( event ) {
     spacefinder.personLoc.lng = event.latlng.lng;
     updateDistances();
     /* see if the places are sorted by distance */
-    let btn = document.querySelector( '#sortdistance[data-sortdir$="sc"' );
+    let btn = document.querySelector( '#sortdistance[data-sortdir$="sc"]' );
     if ( btn !== null ) {
         let sortdir = document.getElementById( 'sortdistance' ).getAttribute( 'data-sortdir' );
         let dir = ( sortdir == 'desc' ) ? false: true;

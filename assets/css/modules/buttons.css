@@ -126,7 +126,7 @@
     cursor: pointer;
     text-align: left;
     &::after {
-        content: "\E620";
+        content: "\e823"; /* arrow-down (see icons.css) */
         position:absolute;
         right: 0;
         top: 0;
@@ -143,7 +143,7 @@
     .list-place.active & {
         background: var(--active-place-bg);
 		&::after {
-			content: "\E61E";
+			content: "\e822"; /* arrow-up */
 		}
     }
 }
@@ -178,7 +178,7 @@
         background: var(--filter-button-bg);
         cursor: pointer;
         &.icon-remove:after {
-            content: '\e602';
+            content: '\e800'; /* close */
             margin-left: .5rem;
             font-size: .8rem;
         }
@@ -207,11 +207,11 @@
                 color: var(--filter-button-color-disabled);
             }
             &:before {
-                content: '\e803';
+                content: '\e803'; /* user */
                 font-size: 14px;
             }
             &:after {
-                content: '\e609';
+                content: '\e80d'; /* marker */
                 font-size: 14px;
             }
             &[data-sortdir="desc"] {
@@ -219,7 +219,7 @@
                     font-size: 12px;
                 }
                 &:before {
-                    content: '\e609';
+                    content: '\e80d'; /* marker */
                     font-size: 24px;
                 }
             }
@@ -228,7 +228,7 @@
                     font-size: 24px;
                 }
                 &:before {
-                    content: '\e609';
+                    content: '\e80d'; /* marker */
                     font-size: 12px;
                 }
             }
