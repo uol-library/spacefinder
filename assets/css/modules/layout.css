@@ -194,7 +194,9 @@ html.embed #maincontainer {
     flex-direction: column;
     background: var(--background-color);
     color: var(--foreground-color);
+    /* the page's font, not the map's (.leaflet-container sets its own, and the panel is inside it) */
     font: inherit;
+    font-family: 'PT Sans', sans-serif;
     font-size: 1rem;
     box-shadow: 2px 0 6px rgba(0, 0, 0, .3);
     &[hidden] {

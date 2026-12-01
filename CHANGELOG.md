@@ -82,6 +82,9 @@ theme (for Leeds, in
   Analytics scripts use `data-category="analytics"`, and a button with
   `data-cc="show-preferencesModal"` opens the preferences. The banner no
   longer says that cookies are set automatically for a pilot.
+- The panel's text is in PT Sans, like the rest of the page, not the map's
+  font (Helvetica or Arial). The buttons in the message about the search
+  and filters in use are the same size as the text around them.
 - An empty `google_analytics` no longer adds the Analytics scripts, with no
   ID.
 - Links that open an information page work when they are added after the

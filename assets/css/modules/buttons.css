@@ -172,7 +172,9 @@
 #listfilters {
     .search-term,
     .filter-term {
-        font-size: .9em;
+        /* the same font as the message around it */
+        font: inherit;
+        padding: 0 .2rem;
         border: none;
         border-bottom: 1px dashed var(--filter-button-color);
         background: var(--filter-button-bg);
