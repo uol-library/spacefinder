@@ -4,12 +4,12 @@
   "description": "Spacefinder",
   "main": "index.js",
   "scripts": {
-    "concat": "node _scripts/concat.js",
-    "crontab": "node _scripts/cron.js",
-    "process": "node _scripts/processJSON.js",
-    "minify": "node _scripts/minify.js",
-    "build": "node _scripts/minify.js && bundle exec jekyll build",
-    "serve": "bundle exec jekyll serve --config _config.yml"
+    "test:routing": "node _tests/routing.mjs",
+    "docs": "node _scripts/docs.js",
+    "docs:serve": "bundle exec jekyll serve -s docs -d docs/_site",
+    "build": "bundle exec jekyll build",
+    "serve": "bundle exec jekyll serve --config _config.yml",
+    "test:icons": "node _tests/icons.mjs"
   },
   "repository": {
     "type": "git",
@@ -19,6 +19,6 @@
   "author": "",
   "license": "Apache-2.0",
   "devDependencies": {
-    "uglify-js": "^3.17.4"
+    "jsdoc-to-markdown": "^9.1.3"
   }
 }

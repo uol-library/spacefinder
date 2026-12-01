@@ -1,10 +1,11 @@
 _site
+.claude
 .sass-cache
 .jekyll-cache
 .jekyll-metadata
-admin
 vendor
 node_modules
 .vstags
 spaces.json
 Gemfile*
+_tests/build

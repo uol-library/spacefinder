@@ -2,45 +2,77 @@
 # Map starting location and zoom level
 ##########################################################################
 map:
-  startLat: 
-  startLng: 
-  startZoom: 
+  startLat: 53.806529
+  startLng: -1.555291
+  startZoom: 16
 ##########################################################################
-# Filter definitions
+# Routing
 #
-# Filters allow users to filter lists of spaces using checkbox controls in
-# the filters panel of the UI. They are defined here, then the keys are
-# used in the space metadata to enable them.
+# How places and pages are shown in URLs:
+#   history: URLs like /cafes/courtyard-coffee (uses the History API).
+#            Direct visits to these URLs need the server to send the
+#            site's index page (e.g. with Apache rewrite rules in
+#            .htaccess). If it can't, 404.html redirects to the site and
+#            the URL is restored, which works on GitHub Pages.
+#   hash:    URLs like /#/cafes/courtyard-coffee. Works on any static
+#            host with no server configuration.
+#   none:    the URL doesn't change, and Back and Forward don't go
+#            through places in the app. For an app embedded in another
+#            page. The first route can be given as ?route=cafes/courtyard-coffee.
+##########################################################################
+routing: "hash"
+##########################################################################
+# Embedding (optional)
 #
-# Each filter has the following properties:
-#   key:       ID of the filter, used in classes and control atributes
-#   label:     Human readable description of the filter
-#   message:   Message to display when the filter is active
-#   exclusive: Whether the options are exclusive. If this is set to true,
-#              only one of the options will be selectable
-#   additive:  Whether the options are additive. In other words, if more
-#              than one option is selected, spaces will need to match all
-#              of them (rather than one).
-#   open:      Whether to start with the list of options open
-#   options:   An array of items with:
-#       key:   ID used in classes and control attributes)
-#       label: Human readable description of the option
-#       icon:  Class applied to the option to display a custom icon
+# Origins of pages which may show the app in an iframe and control it with
+# postMessage (see the Embedding guide). "*" allows any page.
+#   embed:
+#     origins:
+#       - "https://www.example.ac.uk"
 ##########################################################################
-filters:
 ##########################################################################
-# This filter works with the opening hours of each space
+# Route aliases (optional)
+#
+# Old first parts of routes, and what replaces them, so that links made
+# before a dataset was renamed still work. For example, with
+#   routeAliases:
+#     space: spaces
+# /#/space/1915 becomes /#/spaces/1915 (or /spaces/1915).
 ##########################################################################
-  - key: "open"
-    label: "Spaces currently open"
-    message: "Showing spaces which are currently open"
-    exclusive: false
-    additive: false
-    open: true
-    options:
-      - key: "show_open"
-        label: "Only show spaces which are currently open"
 ##########################################################################
-# Other filters can be defined according to the metadata schema for the 
-# spaces
+# Data directory (optional)
+#
+# The folder the datasets are in, from the site root, ending with "/". The
+# default is assets/data/. The theme keeps its examples in examples/, not
+# assets/data/, so that sites using the theme don't publish them too (Jekyll
+# copies a theme's assets folder into the site).
 ##########################################################################
+dataDir: "examples/"
+##########################################################################
+# Datasets
+#
+# Each dataset is a folder in the data directory named after its key,
+# containing:
+#   data.json:    an array of schema.org JSON-LD records
+#   filters.json: filter definitions
+#   <key>.mjs:    a module which renders the data (see examples/cafes)
+#   images/:      any images the data refers to (optional)
+#
+# The key is also used in URLs, e.g. /cafes/courtyard-coffee. The first
+# dataset is the one shown when the site is opened. The datasets here are
+# examples: a site using the theme lists its own in its _data/config.yml.
+#
+# Each dataset has the following properties:
+#   key:   folder name and URL path
+#   label: human readable name, used in the interface
+#   name:  name used in sentences, e.g. "List of cafés" (optional,
+#          defaults to the label in lower case)
+#   icon:  icon class used for the dataset in the interface
+##########################################################################
+datasources:
+  - key: "cafes"
+    label: "Cafés"
+    icon: "icon-coffee"
+  - key: "trees"
+    label: "Trees"
+    icon: "icon-views"
