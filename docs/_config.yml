@@ -19,6 +19,7 @@ plugins:
 
 search_enabled: true
 heading_anchors: true
+color_scheme: dark
 
 aux_links:
   "Spacefinder on GitHub": "https://github.com/uol-library/spacefinder"
