@@ -124,30 +124,6 @@
     --button-shadow: 33, 33, 33;
     --button-focus-bg: #910000;
     --button-focus-color: #ffffff;
-    --topbar-button-hover:
-
-    /* cookie consent */
-    --cc-bg: #ffffff;
-    --cc-text: #212121;
-    --cc-btn-primary-bg: #212121;
-    --cc-btn-primary-text: #ffffff;
-    --cc-btn-primary-hover-bg: #0a0202;
-    --cc-btn-secondary-bg: #efeae6;
-    --cc-btn-secondary-text: #212121;
-    --cc-btn-secondary-hover-bg: #cac2ba;
-    --cc-toggle-bg-off: #81746e;
-    --cc-toggle-bg-on: #212121;
-    --cc-toggle-bg-readonly: #cac2ba;
-    --cc-toggle-knob-bg: #ffffff;
-    --cc-toggle-knob-icon-color: #efeae6;
-    --cc-block-text: #212121;
-    --cc-cookie-category-block-bg: #ddd9d5;
-    --cc-cookie-category-block-bg-hover: #efeae6;
-    --cc-section-border: #ddd9d5;
-    --cc-cookie-table-border: #ddd9d5;
-    --cc-overlay-bg: rgba(4, 6, 8, .85);
-    --cc-webkit-scrollbar-bg: #cac2ba;
-    --cc-webkit-scrollbar-bg-hover: #b7aaa4;
 
     /* map */
     --place-icon-fill: 199, 0, 0;
@@ -155,6 +131,44 @@
     --place-icon-text: #fff;
     --person-icon-fill: 26, 132, 199;
     --person-icon-stroke: 0, 58, 82;
+}
+/**
+* Cookie consent (CookieConsent 3 sets its defaults on #cc-main, so they are
+* overridden there, not on :root)
+*/
+#cc-main {
+    --cc-font-family: inherit;
+    --cc-bg: #ffffff;
+    --cc-primary-color: #212121;
+    --cc-secondary-color: #212121;
+    --cc-link-color: #212121;
+    --cc-btn-primary-bg: #212121;
+    --cc-btn-primary-color: #ffffff;
+    --cc-btn-primary-border-color: #212121;
+    --cc-btn-primary-hover-bg: #0a0202;
+    --cc-btn-primary-hover-color: #ffffff;
+    --cc-btn-primary-hover-border-color: #0a0202;
+    --cc-btn-secondary-bg: #efeae6;
+    --cc-btn-secondary-color: #212121;
+    --cc-btn-secondary-border-color: #efeae6;
+    --cc-btn-secondary-hover-bg: #cac2ba;
+    --cc-btn-secondary-hover-color: #212121;
+    --cc-btn-secondary-hover-border-color: #cac2ba;
+    --cc-separator-border-color: #ddd9d5;
+    --cc-toggle-on-bg: #212121;
+    --cc-toggle-off-bg: #81746e;
+    --cc-toggle-on-knob-bg: #ffffff;
+    --cc-toggle-off-knob-bg: #ffffff;
+    --cc-toggle-readonly-bg: #cac2ba;
+    --cc-toggle-readonly-knob-bg: #ffffff;
+    --cc-cookie-category-block-bg: #efeae6;
+    --cc-cookie-category-block-border: #ddd9d5;
+    --cc-cookie-category-block-hover-bg: #ddd9d5;
+    --cc-cookie-category-block-hover-border: #cac2ba;
+    --cc-section-category-border: #ddd9d5;
+    --cc-overlay-bg: rgba(4, 6, 8, .85);
+    --cc-webkit-scrollbar-bg: #cac2ba;
+    --cc-webkit-scrollbar-hover-bg: #b7aaa4;
 }
 /**
 * Dark mode variables

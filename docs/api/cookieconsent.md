@@ -9,7 +9,20 @@ nav_order: 5
 
 [Source](https://github.com/uol-library/spacefinder/blob/develop/assets/js/modules/cookieconsent.mjs)
 
-Cookie Consent configuration
+Cookie consent
+
+Asks the user which cookies they accept, using CookieConsent 3
+(https://cookieconsent.orestbida.com/). The categories are `necessary`
+(the consent cookie itself, always on), `performance` (the app keeps its
+data in localStorage between visits: see `spacefinder.canUseLocalStorage`)
+and `analytics` (Google Analytics, when the site has a `google_analytics`
+ID).
+
+The scripts in `_includes/google-analytics.html` have
+`type="text/plain" data-category="analytics"`, and CookieConsent runs them
+once that category is accepted. A button with
+`data-cc="show-preferencesModal"` (e.g. on the privacy page) opens the
+preferences.
 
 **Exports:** nothing (this module sets up event listeners when it is imported)
 

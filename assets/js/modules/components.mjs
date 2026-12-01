@@ -13,16 +13,27 @@ const log = getLogger( 'components' );
 const pageDialogs = {};
 
 document.addEventListener('DOMContentLoaded', () => {
-    /* set the route when page modals are opened, and go back to the previous route when they are closed */
+    /* set up the dialogs for the pages that have buttons, so routes to them work */
     document.querySelectorAll('.modal-trigger').forEach( mb => {
-        let page = mb.getAttribute('data-dialoghash');
-        let dialog = getPageDialog( page, mb.getAttribute('data-dialogid') );
-        mb.addEventListener('click', e => {
-            dialog.previousRoute = getRoute().join( '/' );
-            setRoute( 'page/' + page );
-            dialog.show();
-        });
+        getPageDialog( mb.getAttribute('data-dialoghash'), mb.getAttribute('data-dialogid') );
     });
+});
+
+/*
+ * set the route when page modals are opened, and go back to the previous route when they are closed
+ * (one listener for the document, so links added later work too, like the one in the cookie preferences)
+ */
+document.addEventListener('click', e => {
+    let mb = e.target.closest('.modal-trigger');
+    if ( ! mb ) {
+        return;
+    }
+    e.preventDefault();
+    let page = mb.getAttribute('data-dialoghash');
+    let dialog = getPageDialog( page, mb.getAttribute('data-dialogid') );
+    dialog.previousRoute = getRoute().join( '/' );
+    setRoute( 'page/' + page );
+    dialog.show();
 });
 
 /**

@@ -11,11 +11,13 @@
     {%- endcomment %}
     <script>if ( new URLSearchParams( window.location.search ).has( 'embed' ) ) { document.documentElement.classList.add( 'embed' ); }</script>
     {% include dc.html %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.1.0/dist/cookieconsent.css" integrity="sha384-9KcNFt4axT+TNOVPHpwGHOm4Kv0UcMjdVya1kl+EPBQG+Vmqtz28cnx0f5PZYcnF" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@2.0.0-alpha.1/dist/leaflet.css" integrity="sha256-P+hWJNlpL+GBSRYC7cdsDbQH91URmpDeOzLp7DbFRtE=" crossorigin="anonymous">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen@5.3.3/dist/Control.FullScreen.css" integrity="sha256-00uVBwpUWoFTANYpjnprD2T1iCX7RowwV4hz+XLYpMw=" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.89.0/dist/L.Control.Locate.css" integrity="sha256-7HwpxrGzvfi5JrqaQUpCYQTxGOsvS93OIxcoGJP64mc=" crossorigin="anonymous">
-    {%- if site.google_analytics -%}
+    {%- comment -%} an empty string is true in Liquid, so check for one {%- endcomment -%}
+    {%- if site.google_analytics and site.google_analytics != "" -%}
         {%- include google-analytics.html -%}
     {%- endif -%}
     {% include favicons.html %}

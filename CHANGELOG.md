@@ -76,6 +76,16 @@ theme (for Leeds, in
   local function of the same name stopped any events reaching Google
   Analytics, and logged them in the console instead. The selection source
   `load` is now `route`.
+- **Cookie consent:** CookieConsent 3.1.0 (from 2.8.6), loaded through the
+  import map, with its stylesheet. The banner was never shown before, as
+  there was no stylesheet, so nothing that needs consent was ever used.
+  Analytics scripts use `data-category="analytics"`, and a button with
+  `data-cc="show-preferencesModal"` opens the preferences. The banner no
+  longer says that cookies are set automatically for a pilot.
+- An empty `google_analytics` no longer adds the Analytics scripts, with no
+  ID.
+- Links that open an information page work when they are added after the
+  page loads, like the privacy policy link in the cookie preferences.
 - Switching dataset while the map was zooming to a place could open that
   place's popup afterwards, and select the place with the same ID in the
   new dataset.
