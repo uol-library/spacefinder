@@ -4,7 +4,7 @@
  */
 @font-face {
   font-family: 'spacefinder';
-  src: url('../../font/spacefinder.woff2?9fcdb660') format('woff2');
+  src: url('../../font/spacefinder.woff2?d2e29287') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -44,6 +44,7 @@
 .icon-info-circled::before { content: '\e806'; }
 .icon-resize-small::before { content: '\e807'; }
 .icon-email::before { content: '\e808'; }
+.icon-sign-for-art::before { content: '\e809'; }
 .icon-desk::before { content: '\e80a'; }
 .icon-laptop::before { content: '\e80b'; }
 .icon-list::before { content: '\e80c'; }
@@ -78,6 +79,7 @@
 .icon-access::before { content: '\e829'; }
 .icon-views::before { content: '\e82a'; }
 .icon-bench::before { content: '\e82b'; }
+.icon-spacefinder::before { content: '\e82c'; }
 .icon-uol-logo-mark::before { content: '\e831'; }
 .icon-bluesky::before { content: '\e832'; }
 .icon-x::before { content: '\e833'; }
