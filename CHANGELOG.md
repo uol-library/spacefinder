@@ -89,6 +89,12 @@ theme (for Leeds, in
   ID.
 - Links that open an information page work when they are added after the
   page loads, like the privacy policy link in the cookie preferences.
+- **Icons:** the icon font is built from SVG files in `_icons/` by
+  `npm run icons`, instead of with Fontello. Each icon keeps its code in
+  `_icons/codepoints.json`. Only a WOFF2 font is made (9.6 KB, from
+  15 KB), and the EOT, SVG, TTF and WOFF fonts and the Fontello package in
+  `assets/font/src/` are gone. The icons look the same. See
+  [_icons/README.md](_icons/README.md).
 - Switching dataset while the map was zooming to a place could open that
   place's popup afterwards, and select the place with the same ID in the
   new dataset.

@@ -40,7 +40,7 @@ The site uses <a target="external" href="https://leafletjs.com/">Leaflet</a>, an
 
 The main font used on this site is **PT Sans**, designed by <a target="external" href="https://en.wikipedia.org/wiki/Alexandra_Korolkova">Alexandra Korolkova</a>, Olga Umpeleva, and Vladimir Yefimov as part of the <a target="external" href="https://en.wikipedia.org/wiki/PT_Fonts">PT Fonts</a> project, and is released under the <a target="external" href="http://scripts.sil.org/OFL">SIL Open Font License</a>. Copyright &copy; 2009 ParaType Ltd.
 
-The icon font used on this site was created using <a target="external" href="https://fontello.com/">Fontello</a> and contains icons from the following icon fonts:
+The icon font used on this site contains icons from the following icon fonts:
 
 <dl>
   <dt><a target="external" href="http://fortawesome.github.com/Font-Awesome/">Font Awesome</a></dt>
@@ -51,4 +51,6 @@ The icon font used on this site was created using <a target="external" href="htt
   <dd>Copyright &copy; 2012 by P.J. Onori (<a target="external" href="http://scripts.sil.org/OFL">SIL Open Font License</a>)</dd>
   <dt><a target="external" href="http://www.mfglabs.com/">MFG Labs</a></dt>
   <dd>Copyright &copy; by Daniel Bruce (<a target="external" href="http://scripts.sil.org/OFL">SIL Open Font License</a>)</dd>
+  <dt><a target="external" href="https://github.com/mapbox/maki">Maki</a></dt>
+  <dd>Copyright &copy; Mapbox (<a target="external" href="https://github.com/mapbox/maki/blob/main/LICENSE.txt">BSD License</a>)</dd>
 </dl>

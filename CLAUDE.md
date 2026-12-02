@@ -152,7 +152,8 @@ and why).
 |---|---|
 | `npm run serve` / `npm run build` | Jekyll (Bundler) |
 | `npm run test:routing` | Builds the site in the three routing modes into `_tests/build/` and drives headless Chrome over the DevTools protocol: 53 scenarios each for hash and history (including `?embed`, and a dataset left out of the build), and 10 for none (including the app in an iframe), 116 in all. Add `-- --no-build` to reuse the builds. Run it after any change to JS or templates. |
-| `npm run test:icons` | Checks that every icon font code written into the CSS (`content: '\e80d'`) is a glyph in `assets/font/spacefinder.svg`. Regenerating the font in Fontello renumbers the glyphs and rewrites `icons.css`, but not codes in other stylesheets. Run it after changing the font. |
+| `npm run icons` | Builds `assets/font/spacefinder.woff2` and `assets/css/modules/icons.css` from `_icons/*.svg` and `_icons/template.css` (svgicons2svgfont, svg2ttf, woff2-encoder). `_icons/codepoints.json` fixes each icon's code; new icons get the first free code from `e800`. Don't edit `icons.css` by hand. See `_icons/README.md`. |
+| `npm run test:icons` | Checks that every icon font code written into the CSS (`content: '\e80d'`) is in `_icons/codepoints.json`. Removing an icon removes its code from the font and `icons.css`, but not from other stylesheets. Run it after removing an icon. |
 | `npm run docs` | Regenerates `docs/api/*.md` from JSDoc with jsdoc-to-markdown. Don't edit those pages by hand. |
 | `npm run docs:serve` | Previews the docs site (Just the Docs theme). |
 

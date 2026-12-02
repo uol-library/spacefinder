@@ -23,13 +23,11 @@ This repository has two made-up example datasets, cafés and trees, in `examples
 
 ## Icon Font
 
-Spacefinder uses a font to display different icons which can be customised using https://fontello.com.
-
-The fontello configuration is in the file `assets/font/src/config.json` which you can import into fontello if you want to add and remove icons. Once you have finished customising the font, download the package from fontello and replace the content of your `assets/font/src` folder with it. The package contains the font (in five formats) and a CSS file `assets/font/src/css/spacefinder.css` which can be used to replace the icon CSS file in `assets/css/modules/icons.css`. The only change made to this file is applying the global icon style to the `::before` **and** `::after` pseudo-elements which allows for the inclusion of two icons together in parts of the UI.
+Spacefinder's icons are in a font, built from the SVG files in `_icons/`: `_icons/coffee.svg` is the class `icon-coffee`. To add, change or remove an icon, change the SVG files and run `npm run icons`, which rebuilds the font (`assets/font/spacefinder.woff2`) and its stylesheet (`assets/css/modules/icons.css`). [_icons/README.md](_icons/README.md) explains how to draw an icon, and where the icons came from.
 
 ## Changelog
 
-### 1.0 (1/12/2026)
+### 1.0 (7/12/2026)
 
 * refactor of Javascript to use Leaflet 2.0 and ESM
 * separation of data from the interface components to allow additional datasets to be loaded into the application

@@ -1,0 +1,38 @@
+/*
+ * The icon font. Made by `npm run icons` from _icons/template.css and the
+ * icons in _icons/: change those, not this file.
+ */
+@font-face {
+  font-family: 'spacefinder';
+  src: url('../../font/spacefinder.woff2?{{version}}') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/* both pseudo-elements, so that an element can show two icons */
+[class^="icon-"], [class*=" icon-"] {
+  &::before, &::after {
+    font-family: "spacefinder";
+    font-style: normal;
+    font-weight: normal;
+    speak: never;
+
+    display: inline-block;
+    text-decoration: inherit;
+    width: 1em;
+    margin-right: .2em;
+    margin-left: .2em;
+    text-align: center;
+
+    /* reset parent styles that can break glyph codes */
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1em;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+{{icons}}

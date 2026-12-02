@@ -1,8 +1,8 @@
 /**
  * Checks that every icon font code used in the CSS (content: '\e80d') is a
- * glyph in the font. Regenerating the font with Fontello can renumber the
- * glyphs: icons.css is regenerated with it, but codes written into other
- * stylesheets aren't, and a missing glyph just shows nothing.
+ * glyph in the font, as listed in _icons/codepoints.json. Removing an icon
+ * removes its code: icons.css is rebuilt without it, but codes written into
+ * other stylesheets aren't, and a missing glyph just shows nothing.
  *
  * node _tests/icons.mjs   (npm run test:icons)
  */
@@ -10,8 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const font = fs.readFileSync(path.join(REPO, 'assets/font/spacefinder.svg'), 'utf8');
-const glyphs = new Map([...font.matchAll(/<glyph glyph-name="([^"]*)" unicode="&#x([0-9a-f]+);"/gi)].map(m => [m[2].toLowerCase(), m[1]]));
+const codepoints = JSON.parse(fs.readFileSync(path.join(REPO, '_icons/codepoints.json'), 'utf8'));
+const glyphs = new Map(Object.entries(codepoints).map(([name, code]) => [code.toLowerCase(), name]));
 
 function cssFiles(dir) {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
