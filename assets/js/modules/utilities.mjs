@@ -41,39 +41,78 @@ function storageAvailable( type ) {
     }
 }
 
+const DAYS = [ 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday' ];
+
 /**
- * Sets a value in localStorage but adds expiry date
- * 
- * @param {string} key localStorage key
- * @param {string} value to set
- * @param {int} ttl Time to live (in hours)
+ * Works out when data saved now in localStorage should expire: after `hours`
+ * if given, otherwise at the next `cacheRefresh` in the site's config (a day
+ * and a time in the visitor's time zone, e.g. "monday 06:00"), otherwise in
+ * 24 hours.
+ *
+ * @param {number} [hours] how long to keep the data
+ * @returns {number} the expiry time, in milliseconds since 1970
  */
-function setWithExpiry( key, value, ttl ) {
-    const now = new Date()
-    const item = {
-        value: value,
-        expiry: now.getTime() + ( ttl * 60 * 60 * 1000 ),
+export function cacheExpiry( hours ) {
+    const now = new Date();
+    if ( hours ) {
+        return now.getTime() + ( hours * 60 * 60 * 1000 );
     }
-    localStorage.setItem( key, JSON.stringify( item ) )
+    const m = String( spacefinder.cacheRefresh || '' ).trim().toLowerCase().match( /^([a-z]+)\s+(\d{1,2}):(\d{2})$/ );
+    const day = m ? DAYS.indexOf( m[1] ) : -1;
+    if ( day === -1 || +m[2] > 23 || +m[3] > 59 ) {
+        if ( spacefinder.cacheRefresh ) {
+            log.warn( 'cacheRefresh in _data/config.yml should be a day and a time, like "monday 06:00", not ' + JSON.stringify( spacefinder.cacheRefresh ) + ': keeping data for 24 hours' );
+        }
+        return now.getTime() + ( 24 * 60 * 60 * 1000 );
+    }
+    const next = new Date( now );
+    next.setHours( +m[2], +m[3], 0, 0 );
+    next.setDate( next.getDate() + ( day - next.getDay() + 7 ) % 7 );
+    if ( next <= now ) {
+        next.setDate( next.getDate() + 7 );
+    }
+    return next.getTime();
 }
 
 /**
- * Gets a value in localStorage but checks expiry date
- * first. If expired, localStorage key is removed and
- * null returned.
- * 
+ * Sets a value in localStorage, with an expiry time and the build of the
+ * site that saved it
+ *
+ * @param {string} key localStorage key
+ * @param {string} value to set
+ * @param {number} expiry expiry time, in milliseconds since 1970 (see cacheExpiry)
+ */
+function setWithExpiry( key, value, expiry ) {
+    const item = {
+        value: value,
+        expiry: expiry,
+        build: spacefinder.buildTime,
+    };
+    localStorage.setItem( key, JSON.stringify( item ) );
+}
+
+/**
+ * Gets a value from localStorage. If it has expired, or was saved by a
+ * different build of the site (whose data may be different), it is removed
+ * and null returned.
+ *
  * @param {string} key localStorage key
  */
 function getWithExpiry( key ) {
-    const itemStr = localStorage.getItem( key )
+    const itemStr = localStorage.getItem( key );
     if ( ! itemStr ) {
         return null;
     }
-    const item = JSON.parse( itemStr )
-    const now = new Date()
-    if ( now.getTime() > item.expiry ) {
-        localStorage.removeItem( key )
-        return null
+    let item;
+    try {
+        item = JSON.parse( itemStr );
+    } catch ( e ) {
+        item = null;
+    }
+    if ( ! item || item.build !== spacefinder.buildTime || Date.now() > item.expiry ) {
+        log( 'Removing ' + key + ' from local storage: ' + ( ! item ? "it isn't readable" : item.build !== spacefinder.buildTime ? 'it was saved by a different build of the site' : 'it has expired' ) );
+        localStorage.removeItem( key );
+        return null;
     }
     return item.value;
 }
@@ -97,12 +136,13 @@ export function haversine_distance( mk1, mk2 ) {
 }
 
 /**
- * Gets a JSON data file from a remote URL. Utilises localstorage
- * to cache the results.
+ * Gets a JSON data file from a remote URL. If the visitor allows it, the
+ * file is saved in localStorage, and used instead of the URL until it
+ * expires or the site is rebuilt (see cacheExpiry).
  * @param {Object} options Information about the JSON file
  * @param {String} options.key Unique key used to store the data in localstorage (required)
  * @param {String} options.url URL of the JSON file (required)
- * @param {Integer} options.expiry How long to cache the results (in hours) default: 24
+ * @param {Integer} options.expires How long to cache the results (in hours). Default: until cacheRefresh in the site's config, or 24 hours
  * @param {Function} options.callback callback function with one parameter (JSON parsed response)
  */
 export function getJSON( options ) {
@@ -113,12 +153,10 @@ export function getJSON( options ) {
                 statusText: 'To fetch a remote JSON file you need to supply a key and a URL in the options parameter'
             });
         }
-        if ( ! options.hasOwnProperty( 'expires' ) ) {
-            options.expires = 24;
-        }
-        if ( storageAvailable( 'localStorage' ) && getWithExpiry( options.key ) ) {
+        const cached = storageAvailable( 'localStorage' ) ? getWithExpiry( options.key ) : null;
+        if ( cached ) {
             log( 'Got ' + options.key + ' from local storage' );
-            let data = JSON.parse( getWithExpiry( options.key ) );
+            let data = JSON.parse( cached );
             if ( options.callback ) {
                 options.callback( data );
             }
@@ -140,9 +178,14 @@ export function getJSON( options ) {
                         return;
                     }
                     if ( storageAvailable( 'localStorage' ) ) {
-                        var expires = new Date().getTime() + ( options.expires * 60 * 60 * 1000 );
+                        const expires = cacheExpiry( options.expires );
                         log( 'Storing ' + options.key + ' in local storage until ' + new Date( expires ).toLocaleString( 'en-GB' ) );
-                        setWithExpiry( options.key, xhr.responseText, options.expires );
+                        try {
+                            setWithExpiry( options.key, xhr.responseText, expires );
+                        } catch ( error ) {
+                            /* e.g. the browser's storage is full: the data just isn't cached */
+                            log.warn( 'Could not store ' + options.key + ' in local storage', error );
+                        }
                     }
                     if ( options.callback ) {
                         options.callback( data );

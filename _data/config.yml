@@ -49,6 +49,15 @@ routing: "hash"
 ##########################################################################
 dataDir: "examples/"
 ##########################################################################
+# When the data saved on a visitor's device is refreshed
+#
+# If the visitor accepts performance cookies, the datasets are saved in
+# their browser, and used until the site is next built, or until the day
+# and time given here (in the visitor's time zone), for example the time
+# the data is updated each week. Without it, the data is kept for 24 hours.
+##########################################################################
+# cacheRefresh: "monday 06:00"
+##########################################################################
 # Datasets
 #
 # Each dataset is a folder in the data directory named after its key,

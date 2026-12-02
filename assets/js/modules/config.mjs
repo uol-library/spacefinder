@@ -51,6 +51,10 @@ export const spacefinder = {
     currentDataSource: {{ sfDataSources[0].key | jsonify }},
     /* relative to the page's origin, so the dataset modules import the same copy of this module as main.js */
     dataDir: '{{ site.baseurl }}/{{ site.data.config.dataDir | default: "assets/data/" }}',
+    /* data saved in local storage (see getJSON in utilities.mjs) is only used by the build that saved it,
+       and until cacheRefresh (e.g. "monday 06:00"), or for 24 hours if that isn't set */
+    buildTime: {{ site.time | date: '%s' }},
+    cacheRefresh: {{ site.data.config.cacheRefresh | default: "" | jsonify }},
     /* each dataset's overlays (see overlays.mjs): the .geojson files in its data folder, relative to dataDir */
     {%- assign sfDataDir = site.data.config.dataDir | default: "assets/data/" %}
     overlayFiles: {

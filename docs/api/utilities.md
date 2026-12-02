@@ -13,7 +13,7 @@ Utility functions used by the core modules and the dataset modules:
 storage and data loading, finding places, building place HTML, routing
 and dataset names.
 
-**Exports:** `haversine_distance`, `getJSON`, `getPlaceById`, `getPlaceBySlug`, `getPlaceNodeById`, `getFilterData`, `escapeHTML`, `decodeHTML`, `getDirectionsLink`, `createPlaceElement`, `getInfoWindowHTML`, `setElementFocus`, `getRoute`, `getRouteURL`, `getSiteURL`, `setRoute`, `getDataSourceRoute`, `getDataSourceName`, `setDataSourceNames`, `getLogger`, `splog`, `sendEvent`
+**Exports:** `cacheExpiry`, `haversine_distance`, `getJSON`, `getPlaceById`, `getPlaceBySlug`, `getPlaceNodeById`, `getFilterData`, `escapeHTML`, `decodeHTML`, `getDirectionsLink`, `createPlaceElement`, `getInfoWindowHTML`, `setElementFocus`, `getRoute`, `getRouteURL`, `getSiteURL`, `setRoute`, `getDataSourceRoute`, `getDataSourceName`, `setDataSourceNames`, `getLogger`, `splog`, `sendEvent`
 
 ## Constants
 
@@ -22,7 +22,8 @@ and dataset names.
 ## Functions
 
 * [storageAvailable(type)](#storageAvailable) ⇒ <code>boolean</code>
-* [setWithExpiry(key, value, ttl)](#setWithExpiry)
+* [cacheExpiry([hours])](#cacheExpiry) ⇒ <code>number</code>
+* [setWithExpiry(key, value, expiry)](#setWithExpiry)
 * [getWithExpiry(key)](#getWithExpiry)
 * [haversine_distance(mk1, mk2)](#haversine_distance) ⇒ <code>Float</code>
 * [getJSON(options)](#getJSON)
@@ -71,10 +72,26 @@ Checks to see if localStorage is available
 | --- | --- | --- |
 | type | <code>string</code> | (localStorage or sessionStorage) |
 
+<a name="cacheExpiry"></a>
+
+## cacheExpiry([hours]) ⇒ <code>number</code>
+Works out when data saved now in localStorage should expire: after `hours`
+if given, otherwise at the next `cacheRefresh` in the site's config (a day
+and a time in the visitor's time zone, e.g. "monday 06:00"), otherwise in
+24 hours.
+
+**Kind**: global function  
+**Returns**: <code>number</code> - the expiry time, in milliseconds since 1970  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [hours] | <code>number</code> | how long to keep the data |
+
 <a name="setWithExpiry"></a>
 
-## setWithExpiry(key, value, ttl)
-Sets a value in localStorage but adds expiry date
+## setWithExpiry(key, value, expiry)
+Sets a value in localStorage, with an expiry time and the build of the
+site that saved it
 
 **Kind**: global function  
 
@@ -82,14 +99,14 @@ Sets a value in localStorage but adds expiry date
 | --- | --- | --- |
 | key | <code>string</code> | localStorage key |
 | value | <code>string</code> | to set |
-| ttl | <code>int</code> | Time to live (in hours) |
+| expiry | <code>number</code> | expiry time, in milliseconds since 1970 (see cacheExpiry) |
 
 <a name="getWithExpiry"></a>
 
 ## getWithExpiry(key)
-Gets a value in localStorage but checks expiry date
-first. If expired, localStorage key is removed and
-null returned.
+Gets a value from localStorage. If it has expired, or was saved by a
+different build of the site (whose data may be different), it is removed
+and null returned.
 
 **Kind**: global function  
 
@@ -114,8 +131,9 @@ sphere given their longitudes and latitudes
 <a name="getJSON"></a>
 
 ## getJSON(options)
-Gets a JSON data file from a remote URL. Utilises localstorage
-to cache the results.
+Gets a JSON data file from a remote URL. If the visitor allows it, the
+file is saved in localStorage, and used instead of the URL until it
+expires or the site is rebuilt (see cacheExpiry).
 
 **Kind**: global function  
 
@@ -124,7 +142,7 @@ to cache the results.
 | options | <code>Object</code> | Information about the JSON file |
 | options.key | <code>String</code> | Unique key used to store the data in localstorage (required) |
 | options.url | <code>String</code> | URL of the JSON file (required) |
-| options.expiry | <code>Integer</code> | How long to cache the results (in hours) default: 24 |
+| options.expires | <code>Integer</code> | How long to cache the results (in hours). Default: until cacheRefresh in the site's config, or 24 hours |
 | options.callback | <code>function</code> | callback function with one parameter (JSON parsed response) |
 
 <a name="getPlace"></a>

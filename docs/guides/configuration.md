@@ -105,6 +105,20 @@ go. The theme sets it to `examples/` for its example datasets: Jekyll copies
 everything in a theme's `assets` folder into the site, so examples in
 `assets/data` would be published on every site that uses the theme.
 
+## Saved data
+
+```yaml
+cacheRefresh: "monday 06:00"
+```
+
+Optional. If a visitor accepts performance cookies, the app saves each
+dataset's files in their browser's local storage, so that it doesn't
+download them on every visit. The saved files are used until the site is
+next built (so a new deployment always brings new data), or until the day
+and time given here, in the visitor's time zone, whichever comes first. Set
+it to when the data is updated each week. Without it, the files are kept for
+24 hours.
+
 ## Datasets
 
 ```yaml

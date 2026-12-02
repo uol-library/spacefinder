@@ -89,6 +89,11 @@ theme (for Leeds, in
   ID.
 - Links that open an information page work when they are added after the
   page loads, like the privacy policy link in the cookie preferences.
+- **Saved data:** data saved in the visitor's browser is only used by the
+  build of the site that saved it, so a new deployment always brings new
+  data. `cacheRefresh` in `_data/config.yml` (e.g. `"monday 06:00"`) keeps
+  it until the next weekly update, instead of for 24 hours. A full browser
+  storage no longer stops the data loading.
 - **Icons:** the icon font is built from SVG files in `_icons/` by
   `npm run icons`, instead of with Fontello. Each icon keeps its code in
   `_icons/codepoints.json`. Only a WOFF2 font is made (9.6 KB, from
