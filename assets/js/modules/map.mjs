@@ -14,6 +14,9 @@
  */
 import {
     Control,
+    ZoomControl,
+    ScaleControl,
+    FullscreenControl,
     Map,
     TileLayer,
     DivIcon,
@@ -23,13 +26,12 @@ import {
     DomUtil,
     DomEvent
 } from 'leaflet';
-import { FullScreen } from 'leaflet.fullscreen';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import { LocateControl } from 'leaflet.locatecontrol';
 import { spacefinder } from './config.mjs';
 import { getPlaceById, getLogger, sendEvent, haversine_distance } from './utilities.mjs';
 import { openAlertDialog } from './components.mjs';
 import { activateSort, sortPlaces, selectPlace, deselectPlaces } from './places.mjs';
-import { SimpleMarkerClusterGroup } from './clusterer.mjs';
 import { addPanel, getPanelWidth } from './layout.mjs';
 
 const log = getLogger( 'map' );
@@ -46,7 +48,7 @@ export function initMap() {
     spacefinder.map = new Map( 'map', { zoomControl: false } ).setView([spacefinder.currentLoc.lat, spacefinder.currentLoc.lng], spacefinder.startZoom );
     /* the list and filters panel, and the button which opens and closes it */
     addPanel( spacefinder.map );
-    new Control.Zoom( { position: 'topright' } ).addTo( spacefinder.map );
+    new ZoomControl( { position: 'topright' } ).addTo( spacefinder.map );
     /* change leaflet attribution */
     spacefinder.map.attributionControl.setPrefix( '<a href="https://leafletjs.com" target="external" title="A JavaScript library for interactive maps" aria-label="Leaflet - a JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a>' );
     spacefinder.osm = new TileLayer( 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -57,11 +59,12 @@ export function initMap() {
         maxZoom: 19,
 	    attribution: 'Tiles © Esri - Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
     });
-    spacefinder.fullscreencontrol = new FullScreen({
+    /* Leaflet's own fullscreen control: it fills the window where the Fullscreen API isn't available (e.g. on iPhone) */
+    spacefinder.fullscreencontrol = new FullscreenControl({
         position: 'topright'
     }).addTo(spacefinder.map);
-    spacefinder.map.on( 'enterFullscreen', () => sendEvent( 'sffullscreen', { fullscreen: true } ) );
-    spacefinder.map.on( 'exitFullscreen', () => sendEvent( 'sffullscreen', { fullscreen: false } ) );
+    spacefinder.map.on( 'enterfullscreen', () => sendEvent( 'sffullscreen', { fullscreen: true } ) );
+    spacefinder.map.on( 'exitfullscreen', () => sendEvent( 'sffullscreen', { fullscreen: false } ) );
     spacefinder.locateControl = new LocateControl({
         position: 'topright',
         strings: {
@@ -77,7 +80,7 @@ export function initMap() {
     spacefinder.map.on( 'locateactivate', onGeoActivate );
     spacefinder.map.on( 'locatedeactivate', onGeoDeactivate );
     spacefinder.map.on( 'locationfound', onGeoLocationFound );
-    spacefinder.scalecontrol = new Control.Scale(
+    spacefinder.scalecontrol = new ScaleControl(
         {position: 'bottomright'}
     ).addTo(spacefinder.map);
     /* use popupopen and popupclose events to select and deselect places from map */
@@ -119,6 +122,9 @@ export function initMap() {
             spacefinder.recentreControl = new RecentreControl( { position: 'bottomright' } ).addTo( spacefinder.map );
         }
     });
+    /* whether the map is panning or zooming (see whenMapIsStill) */
+    spacefinder.map.on( 'movestart', () => spacefinder.mapMoving = true );
+    spacefinder.map.on( 'moveend', () => spacefinder.mapMoving = false );
     spacefinder.mapLoaded = true;
     spacefinder.viewdata = {
         'street': {
@@ -178,13 +184,17 @@ function maybeSetupMap() {
         let pointsArray = [];
 
         /**
-         * Initialise marker cluster group
-         * @see ./clusterer.mjs
+         * Initialise marker cluster group (Leaflet.markercluster). The
+         * cluster icons are styled in map.css.
          */
-        spacefinder.data[spacefinder.currentDataSource].markergroup = new SimpleMarkerClusterGroup({
-			disableClusteringAtZoom: 17,
-			zoomToBoundsOnClick: true
-		});
+        spacefinder.data[spacefinder.currentDataSource].markergroup = new MarkerClusterGroup({
+            disableClusteringAtZoom: 17,
+            zoomToBoundsOnClick: true,
+            /* at zoom 17 every marker is shown, so there's no need to spread them out */
+            spiderfyOnMaxZoom: false,
+            showCoverageOnHover: false,
+            clusterLabel: cluster => cluster.getChildCount() + ' places'
+        });
 
         /* add each place to the map using a marker */
         for ( let i = 0; i < spacefinder.data[spacefinder.currentDataSource].places.length; i++ ) {
@@ -262,14 +272,15 @@ class RecentreControl extends Control {
         this._recentreButton.innerHTML = 'Recentre';
         this._recentreButton.setAttribute( 'aria-label', 'Recentre map on my location' );
         this._recentreButton.setAttribute( 'title', 'Recentre map on my location' );
-        DomEvent.on( this._recentreButton, 'mousedown dblclick', DomEvent.stopPropagation )
-            .on( this._recentreButton, 'click', DomEvent.stop )
-            .on( this._recentreButton, 'click', this._recentreMap, this );
+        /* keep clicks on the button from reaching the map (DomEvent calls can't be chained in Leaflet 2) */
+        DomEvent.disableClickPropagation( container );
+        DomEvent.on( this._recentreButton, 'click', DomEvent.stop );
+        DomEvent.on( this._recentreButton, 'click', this._recentreMap, this );
         return container;
     }
     onRemove( map ) {
         log( 'Removing the recentre control' );
-        DomEvent.off( this._recentreButton, 'click mousedown dblclick' );
+        DomEvent.off( this._recentreButton, 'click' );
     }
     _recentreMap() {
         let newCenter = spacefinder.geoActive ? spacefinder.personLoc: spacefinder.currentLoc;
@@ -292,13 +303,13 @@ class MapTypeControl extends Control {
         this._mapTypeButton.setAttribute( 'aria-label', sd.btnLabel );
         this._mapTypeButton.setAttribute( 'title', sd.btnLabel );
         this._mapTypeButton.setAttribute( 'data-currentType', 'street' );
-        DomEvent.on( this._mapTypeButton, 'mousedown dblclick', DomEvent.stopPropagation )
-            .on( this._mapTypeButton, 'click', DomEvent.stop )
-            .on( this._mapTypeButton, 'click', this._switchType, this );
+        DomEvent.disableClickPropagation( container );
+        DomEvent.on( this._mapTypeButton, 'click', DomEvent.stop );
+        DomEvent.on( this._mapTypeButton, 'click', this._switchType, this );
         return container;
     }
     onRemove( map ) {
-        DomEvent.off( this._mapTypeButton, 'click mousedown dblclick' );
+        DomEvent.off( this._mapTypeButton, 'click' );
     }
     _switchType() {
         let currentType = this._mapTypeButton.getAttribute( 'data-currentType' );
@@ -337,14 +348,46 @@ function zoomMapToPlace( placeid ) {
         return;
     }
     const dataSource = spacefinder.currentDataSource;
-    spacefinder.data[dataSource].markergroup.zoomToShowLayer( place.marker, function(){
-        /* the zoom can end after switching to another dataset */
-        if ( dataSource !== spacefinder.currentDataSource ) {
+    const group = spacefinder.data[dataSource].markergroup;
+    /* the zoom is animated, so another place can be selected before it ends: only the latest one carries on */
+    const request = ++zoomRequests;
+    const current = () => dataSource === spacefinder.currentDataSource && request === zoomRequests;
+    /**
+     * markercluster's zoomToShowLayer can miss the end of a zoom that is
+     * already running and never call back, so wait until the map and the
+     * clusters are still
+     */
+    whenMapIsStill( group, () => {
+        if ( ! current() ) {
             return;
         }
-        let newCenter = new LatLng( place.lat, place.lng );
-        place.popup.setLatLng( newCenter ).openOn( spacefinder.map );
+        group.zoomToShowLayer( place.marker, () => {
+            /* the zoom can end after switching to another dataset, or selecting another place */
+            if ( current() ) {
+                place.popup.setLatLng( new LatLng( place.lat, place.lng ) ).openOn( spacefinder.map );
+            }
+        });
     });
+}
+
+/* the number of zoomMapToPlace calls, so a zoom that ends after another place has been selected is ignored */
+let zoomRequests = 0;
+
+/**
+ * Calls the callback once the map isn't moving and the marker clusters
+ * aren't animating
+ * @param {MarkerClusterGroup} group
+ * @param {Function} callback
+ */
+function whenMapIsStill( group, callback ) {
+    if ( spacefinder.mapMoving ) {
+        spacefinder.map.once( 'moveend', () => setTimeout( () => whenMapIsStill( group, callback ) ) );
+    } else if ( group._inZoomAnimation ) {
+        /* markercluster's own flag, set while clusters split or merge */
+        group.once( 'animationend', () => whenMapIsStill( group, callback ) );
+    } else {
+        callback();
+    }
 }
 
 

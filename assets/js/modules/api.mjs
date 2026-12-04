@@ -237,11 +237,11 @@ export const api = {
      * Switches the map to full screen, or back. Browsers only allow this in
      * response to something the user did, such as a click, in the same
      * window, so it can't be done with postMessage from a page that embeds
-     * the app in an iframe (the iframe needs allow="fullscreen" for the
-     * app's own full screen button).
+     * the app in an iframe. In an iframe without allow="fullscreen", the
+     * app's own full screen button fills the iframe instead.
      */
     toggleFullscreen() {
-        spacefinder.fullscreencontrol.toggleFullScreen();
+        spacefinder.fullscreencontrol.toggle();
     },
 
     /**

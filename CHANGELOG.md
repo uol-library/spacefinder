@@ -61,7 +61,16 @@ theme (for Leeds, in
   search and filters are in a panel on the left of the map, which a button
   opens and closes. The filters open over the list from a Filters button,
   which shows how many are in use. The other map controls are on the right.
-- Leaflet 2 (2.0.0-alpha.1), with ES modules and an import map.
+- Leaflet 2 (2.0.0-beta.6), with ES modules and an import map.
+- Markers are clustered with
+  [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster)
+  2.0, which animates clusters splitting and merging, and makes them
+  buttons that screen readers announce as "N places". It replaces the
+  theme's own simple clusterer (`clusterer.mjs`).
+- The full screen button is Leaflet's own `FullscreenControl`, instead of
+  the leaflet.fullscreen plugin. In an iframe without `allow="fullscreen"`
+  it fills the iframe.
+- leaflet.locatecontrol 0.91.0.
 - The JavaScript is split into modules in `assets/js/modules/`, and the CSS
   into modules in `assets/css/modules/`.
 - The interface says "places", or uses the dataset's name, instead of
