@@ -192,7 +192,7 @@ function maybeSetupMap() {
             zoomToBoundsOnClick: true,
             /* at zoom 17 every marker is shown, so there's no need to spread them out */
             spiderfyOnMaxZoom: false,
-            showCoverageOnHover: false,
+            showCoverageOnHover: true,
             clusterLabel: cluster => cluster.getChildCount() + ' places'
         });
 
