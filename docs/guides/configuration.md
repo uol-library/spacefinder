@@ -119,6 +119,33 @@ and time given here, in the visitor's time zone, whichever comes first. Set
 it to when the data is updated each week. Without it, the files are kept for
 24 hours.
 
+## Using the app offline
+
+```yaml
+serviceWorker: true
+```
+
+Optional. Registers a service worker, which keeps a copy of the app's
+files (the page, CSS, JavaScript, fonts, the libraries from the CDNs, and
+the datasets the visitor has opened) so that the app opens without a
+connection, for example when it has been added to a phone's home screen.
+Online, the site's own files always come from the network, so a new
+deployment is seen straight away. Map tiles aren't kept, so the map is
+blank offline, apart from any tiles still in the browser's cache.
+
+Like the saved data, the service worker is only used if the visitor accepts
+performance cookies. If they reject them, or withdraw their consent later,
+it is removed and its copies are deleted.
+
+A service worker only controls pages in the folder it is served from, so
+it has to be at the root of the site, where a theme can't put files. Copy
+the theme's `sw.js` into the root of your site: it includes the worker from
+`_includes/service-worker.js`, which explains how it works. The worker
+isn't registered when the app is embedded (`?embed`).
+
+`npm run test:offline` builds the example site with the service worker and
+checks that it works offline.
+
 ## Datasets
 
 ```yaml

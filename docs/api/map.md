@@ -37,6 +37,7 @@ sfgeostart, sfgeoend and sffullscreen.
 * [removeMarkers(event)](#removeMarkers)
 * [getSVGIcon(className)](#getSVGIcon) ⇒ <code>Object</code>
 * [zoomMapToPlace(placeid)](#zoomMapToPlace)
+* [whenMapIsStill(group, callback)](#whenMapIsStill)
 * [filterMarkers()](#filterMarkers)
 * [updateDistances()](#updateDistances)
 * [toggleGeoButton(enable)](#toggleGeoButton)
@@ -117,6 +118,19 @@ Zooms the map to show a particular place
 | Param | Type |
 | --- | --- |
 | placeid | <code>string</code> | 
+
+<a name="whenMapIsStill"></a>
+
+## whenMapIsStill(group, callback)
+Calls the callback once the map isn't moving and the marker clusters
+aren't animating
+
+**Kind**: global function  
+
+| Param | Type |
+| --- | --- |
+| group | <code>MarkerClusterGroup</code> | 
+| callback | <code>function</code> | 
 
 <a name="filterMarkers"></a>
 

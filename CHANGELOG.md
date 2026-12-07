@@ -54,6 +54,11 @@ theme (for Leeds, in
 - A documentation site in `docs/`, with guides and API pages generated
   from JSDoc (`npm run docs`).
 - Browser tests (`npm run test:routing`) for the three routing modes and `?embed`.
+- **Offline:** `serviceWorker: true` in `_data/config.yml` registers a
+  service worker, which keeps a copy of the app's files so that it opens
+  without a connection, if the visitor accepts performance cookies. The
+  site needs a copy of the theme's `sw.js` at its root. See [Configuration](docs/guides/configuration.md#using-the-app-offline).
+  `npm run test:offline` tests it.
 
 ### Changed
 

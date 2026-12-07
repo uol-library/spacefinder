@@ -9,6 +9,7 @@ import './modules/overlays.mjs';
 import './modules/routing.mjs';
 import './modules/api.mjs';
 import './modules/embed.mjs';
+import './modules/offline.mjs';
 import { initMap } from './modules/map.mjs';
 
 document.addEventListener( 'DOMContentLoaded', () => {

@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test:routing": "node _tests/routing.mjs",
+    "test:offline": "node _tests/offline.mjs",
     "docs": "node _scripts/docs.js",
     "docs:serve": "bundle exec jekyll serve -s docs -d docs/_site",
     "build": "bundle exec jekyll build",

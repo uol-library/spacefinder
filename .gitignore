@@ -9,5 +9,6 @@ node_modules
 spaces.json
 Gemfile*
 _tests/build
+_tests/build-offline
 CLAUDE.md
 _sessions

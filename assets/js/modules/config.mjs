@@ -55,6 +55,8 @@ export const spacefinder = {
        and until cacheRefresh (e.g. "monday 06:00"), or for 24 hours if that isn't set */
     buildTime: {{ site.time | date: '%s' }},
     cacheRefresh: {{ site.data.config.cacheRefresh | default: "" | jsonify }},
+    /* register the service worker at the root of the site (sw.js), so that the app can be opened offline (see offline.mjs) */
+    serviceWorker: {{ site.data.config.serviceWorker | default: false | jsonify }},
     /* each dataset's overlays (see overlays.mjs): the .geojson files in its data folder, relative to dataDir */
     {%- assign sfDataDir = site.data.config.dataDir | default: "assets/data/" %}
     overlayFiles: {

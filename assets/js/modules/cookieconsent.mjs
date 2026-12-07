@@ -4,7 +4,9 @@
  * Asks the user which cookies they accept, using CookieConsent 3
  * (https://cookieconsent.orestbida.com/). The categories are `necessary`
  * (the consent cookie itself, always on), `performance` (the app keeps its
- * data in localStorage between visits: see `spacefinder.canUseLocalStorage`)
+ * data in localStorage between visits: see `spacefinder.canUseLocalStorage`,
+ * and, with `serviceWorker: true`, copies of its files for using it offline:
+ * see offline.mjs)
  * and `analytics` (Google Analytics, when the site has a `google_analytics`
  * ID).
  *
@@ -57,7 +59,7 @@ CookieConsent.run({
                             linkedCategory: 'necessary'
                         }, {
                             title: 'Performance cookies',
-                            description: 'These cookies allow the website to store data so the website works more efficiently between visits.',
+                            description: 'These cookies allow the website to store data so the website works more efficiently between visits' + ( spacefinder.serviceWorker ? ', and can be opened without an internet connection.' : '.' ),
                             linkedCategory: 'performance'
                         }, {
                             title: 'Analytics cookies',
