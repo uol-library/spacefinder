@@ -83,6 +83,14 @@
             line-height: 30px;
         }
     }
+    /* the area a cluster covers: an SVG path, so it's styled with fill and stroke */
+    .marker-cluster-coverage {
+        fill: rgb(var(--place-icon-fill));
+        fill-opacity: 0.2;
+        stroke: rgb(var(--place-icon-stroke));
+        stroke-opacity: 0.6;
+        stroke-width: 1px;
+    }
     .leaflet-container:fullscreen,
     .leaflet-container:-webkit-full-screen,
     .leaflet-container.leaflet-pseudo-fullscreen {

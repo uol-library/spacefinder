@@ -193,6 +193,7 @@ function maybeSetupMap() {
             /* at zoom 17 every marker is shown, so there's no need to spread them out */
             spiderfyOnMaxZoom: false,
             showCoverageOnHover: true,
+            polygonOptions: { className: 'marker-cluster-coverage' },
             clusterLabel: cluster => cluster.getChildCount() + ' places'
         });
 
