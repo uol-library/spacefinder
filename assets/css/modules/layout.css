@@ -438,7 +438,7 @@ html.embed #maincontainer {
 /**
  * List panel
  */
-/* the geolocation and sort buttons, the number of places shown, and the Filters button */
+/* the sort buttons, the number of places shown, and the Filters button */
 #listcontrols {
     display: flex;
     align-items: center;

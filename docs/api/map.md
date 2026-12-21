@@ -40,7 +40,7 @@ sfgeostart, sfgeoend and sffullscreen.
 * [whenMapIsStill(group, callback)](#whenMapIsStill)
 * [filterMarkers()](#filterMarkers)
 * [updateDistances()](#updateDistances)
-* [toggleGeoButton(enable)](#toggleGeoButton)
+* [toggleDistanceButton(enable)](#toggleDistanceButton)
 * [onGeoActivate()](#onGeoActivate)
 * [onGeoDeactivate()](#onGeoDeactivate)
 * [onGeoLocationFound(event)](#onGeoLocationFound)
@@ -145,11 +145,12 @@ Updates the data-sortdistance attribute for all places relative
 to the user position.
 
 **Kind**: global function  
-<a name="toggleGeoButton"></a>
+<a name="toggleDistanceButton"></a>
 
-## toggleGeoButton(enable)
-Toggles the disabled attribute of the geolocation button in the list
-view. The map's own geolocation control is managed by LocateControl.
+## toggleDistanceButton(enable)
+Toggles the disabled attribute of the sort by distance button in the
+list view, which needs geolocation. The map's own geolocation control
+is managed by LocateControl.
 
 **Kind**: global function  
 
@@ -212,7 +213,9 @@ watches for updates to permissions.
 
 ## checkGeoAvailable()
 Tests for availability of geolocation on client. If available,
-wires up the list-view geolocation button.
+wires up the list's sort by distance button: if geolocation is off
+it starts it (and the list is sorted when the position is found),
+otherwise it sorts by distance, reversing the direction each time.
 
 **Kind**: global function
 {% endraw %}

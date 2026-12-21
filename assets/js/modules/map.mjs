@@ -31,7 +31,7 @@ import { LocateControl } from 'leaflet.locatecontrol';
 import { spacefinder } from './config.mjs';
 import { getPlaceById, getLogger, sendEvent, haversine_distance } from './utilities.mjs';
 import { openAlertDialog } from './components.mjs';
-import { activateSort, sortPlaces, selectPlace, deselectPlaces } from './places.mjs';
+import { sortPlaces, toggleSort, selectPlace, deselectPlaces } from './places.mjs';
 import { addPanel, getPanelWidth } from './layout.mjs';
 
 const log = getLogger( 'map' );
@@ -415,8 +415,9 @@ function filterMarkers() {
  *
  * Geolocation is handled by the leaflet.locatecontrol plugin, which
  * provides the map's own "use my location" button. This section wires
- * that up to the app's list-view geolocation button, distance
- * sorting, and analytics events.
+ * that up to the list's sort by distance button (which starts
+ * geolocation if it isn't already on), distance sorting, and
+ * analytics events.
  *******************************************************************/
 
 /**
@@ -440,12 +441,13 @@ export function updateDistances() {
 }
 
 /**
- * Toggles the disabled attribute of the geolocation button in the list
- * view. The map's own geolocation control is managed by LocateControl.
+ * Toggles the disabled attribute of the sort by distance button in the
+ * list view, which needs geolocation. The map's own geolocation control
+ * is managed by LocateControl.
  * @param {boolean} enable
  */
-function toggleGeoButton( enable ) {
-    document.querySelectorAll( '.geo-button' ).forEach( element => element.disabled = ! enable );
+function toggleDistanceButton( enable ) {
+    document.getElementById( 'sortdistance' ).disabled = ! enable;
 }
 
 /**
@@ -454,13 +456,7 @@ function toggleGeoButton( enable ) {
 function onGeoActivate() {
     log( 'Geolocation started' );
     spacefinder.geoActive = true;
-    document.querySelectorAll( '.geo-button' ).forEach( element => {
-        element.classList.add( 'active' );
-        element.setAttribute( 'aria-label', 'Stop using my location' );
-        element.setAttribute( 'title', 'Stop using my location' );
-    });
     sendEvent( 'sfgeostart' );
-    activateSort( true, 'distance' );
 }
 
 /**
@@ -469,14 +465,12 @@ function onGeoActivate() {
 function onGeoDeactivate() {
     log( 'Geolocation stopped' );
     spacefinder.geoActive = false;
-    document.querySelectorAll( '.geo-button' ).forEach( element => {
-        element.classList.remove( 'active' );
-        element.setAttribute( 'aria-label', 'Use my location' );
-        element.setAttribute( 'title', 'Use my location' );
-    });
-    document.getElementById( 'sortdistance' ).setAttribute( 'data-sortdir', '' );
+    spacefinder.geoSortPending = false;
+    const sortdistance = document.getElementById( 'sortdistance' );
+    sortdistance.setAttribute( 'data-sortdir', '' );
+    sortdistance.setAttribute( 'title', 'Sort by distance (nearest to farthest)' );
+    sortdistance.setAttribute( 'aria-label', 'Sort by distance (nearest to farthest)' );
     sendEvent( 'sfgeoend' );
-    activateSort( false, 'distance' );
     updateDistances();
 }
 
@@ -497,6 +491,14 @@ function onGeoLocationFound( event ) {
     spacefinder.personLoc.lat = event.latlng.lat;
     spacefinder.personLoc.lng = event.latlng.lng;
     updateDistances();
+    /* the sort by distance button started geolocation, so sort nearest first now the distances are known */
+    if ( spacefinder.geoSortPending ) {
+        spacefinder.geoSortPending = false;
+        const sortdistance = document.getElementById( 'sortdistance' );
+        sortdistance.setAttribute( 'data-sortdir', '' );
+        toggleSort( sortdistance );
+        return;
+    }
     /* see if the places are sorted by distance */
     let btn = document.querySelector( '#sortdistance[data-sortdir$="sc"]' );
     if ( btn !== null ) {
@@ -514,7 +516,7 @@ function onGeoLocationFound( event ) {
 function onGeoError( error ) {
     log.warn( 'Geolocation error: ' + error.message, error );
     if ( error.code === 1 || error.code === 2 ) {
-        toggleGeoButton( false );
+        toggleDistanceButton( false );
     }
 }
 
@@ -543,38 +545,41 @@ function checkGeoPermissions() {
             /* save permission state (denied, granted or prompt) */
             spacefinder.permission = result.state;
             log( 'Geolocation permission: ' + result.state );
-            toggleGeoButton( 'denied' !== result.state );
+            toggleDistanceButton( 'denied' !== result.state );
             result.onchange = function() {
                 spacefinder.permission = result.state;
-                toggleGeoButton( 'denied' !== result.state );
+                toggleDistanceButton( 'denied' !== result.state );
             }
         }).catch(error => {
-            toggleGeoButton( false );
+            toggleDistanceButton( false );
         });
     }
 }
 
 /**
  * Tests for availability of geolocation on client. If available,
- * wires up the list-view geolocation button.
+ * wires up the list's sort by distance button: if geolocation is off
+ * it starts it (and the list is sorted when the position is found),
+ * otherwise it sorts by distance, reversing the direction each time.
  */
 function checkGeoAvailable() {
     if ( 'geolocation' in navigator ) {
-        /* add listener to buttons to toggle geolocation */
-        document.addEventListener( 'click', event => {
-            if ( event.target.matches( '.geo-button' ) ) {
-                if ( event.target.disabled ) {
-                    return;
-                }
-                if ( spacefinder.geoActive ) {
-                    spacefinder.locateControl.stop();
-                } else {
-                    spacefinder.locateControl.start();
-                }
+        /* enabled here for browsers without the Permissions API: checkGeoPermissions disables it if permission is denied */
+        toggleDistanceButton( true );
+        document.getElementById( 'sortdistance' ).addEventListener( 'click', event => {
+            event.preventDefault();
+            if ( event.currentTarget.disabled ) {
+                return;
+            }
+            if ( spacefinder.geoActive && ! spacefinder.geoSortPending ) {
+                toggleSort( event.currentTarget );
+            } else if ( ! spacefinder.geoActive ) {
+                spacefinder.geoSortPending = true;
+                spacefinder.locateControl.start();
             }
         });
     } else {
         log( 'Geolocation is not available' );
-        toggleGeoButton( false );
+        toggleDistanceButton( false );
     }
 }

@@ -64,16 +64,6 @@
     --filter-button-border: transparent;
     --filter-button-border-focus: #212121;
 
-    /* geolocation button */
-    --geo-button-color: var(--filter-button-color);
-    --geo-button-bg: var(--filter-button-bg);
-    --geo-button-color-hover: var(--filter-button-color-hover);
-    --geo-button-bg-hover: var(--filter-button-bg-hover);
-    --geo-button-color-disabled: var(--filter-button-color-disabled);
-    --geo-button-bg-disabled: var(--filter-button-bg-disabled);
-    --geo-button-color-active: #ffffff;
-    --geo-button-bg-active: #003a52;
-
     /* recentre button */
     --recentre-button-color: #003a52;
     --recentre-button-bg: #ffffff;

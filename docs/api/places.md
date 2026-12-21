@@ -22,7 +22,7 @@ Sends sfplacesloaded, sfplaceselect, sfplacedeselect, sffilterchange,
 sfdatasourceunload and sfdatasourcechange (see the Embedding guide in the
 documentation).
 
-**Exports:** `applyFilters`, `getFilterChangeDetail`, `selectPlace`, `scrollToPlace`, `deselectPlaces`, `activateSort`, `sortPlaces`, `switchDataSource`
+**Exports:** `applyFilters`, `getFilterChangeDetail`, `selectPlace`, `scrollToPlace`, `deselectPlaces`, `activateSort`, `toggleSort`, `sortPlaces`, `switchDataSource`
 
 ## Functions
 
@@ -36,6 +36,7 @@ documentation).
 * [deselectPlaces(id, source)](#deselectPlaces)
 * [activateSort(activate, sorttype)](#activateSort)
 * [sortPlacesListener(event)](#sortPlacesListener)
+* [toggleSort(button)](#toggleSort)
 * [sortPlaces(sortby, dir)](#sortPlaces)
 * [comparer(asc, attr)](#comparer) ⇒
 * [sortPlacesByTitle(places)](#sortPlacesByTitle)
@@ -162,6 +163,19 @@ Function used as an event listener on the sorting buttons
 | Param | Type | Description |
 | --- | --- | --- |
 | event | <code>Event</code> | event from button click |
+
+<a name="toggleSort"></a>
+
+## toggleSort(button)
+Sorts the places using one of the sort buttons, reversing the
+direction it last sorted in (or ascending, if it isn't the current
+sort), and updates the buttons' labels to match
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| button | <code>HTMLElement</code> | the sort button (#sortalpha or #sortdistance) |
 
 <a name="sortPlaces"></a>
 

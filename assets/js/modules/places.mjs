@@ -378,23 +378,33 @@ export function activateSort( activate, sorttype ) {
  */
 function sortPlacesListener( event ) {
     event.preventDefault();
+    toggleSort( event.target );
+}
+
+/**
+ * Sorts the places using one of the sort buttons, reversing the
+ * direction it last sorted in (or ascending, if it isn't the current
+ * sort), and updates the buttons' labels to match
+ * @param {HTMLElement} button the sort button (#sortalpha or #sortdistance)
+ */
+export function toggleSort( button ) {
     /* get all the data we need to perform the sort */
-    let sortdir = event.target.getAttribute( 'data-sortdir' );
-    let sortby = event.target.getAttribute( 'id' );
+    let sortdir = button.getAttribute( 'data-sortdir' );
+    let sortby = button.getAttribute( 'id' );
     /* determine direction from current attribute value */
     let dir = ( sortdir == 'desc' || sortdir == '' ) ? true: false;
 	if ( 'sortalpha' === sortby ) {
 		let sortmsg = dir? 'Sort alphabetically (descending, z to a)': 'Sort alphabetically (ascending, a to z)';
 		let addbtnclass = dir? 'icon-sort-name-down': 'icon-sort-name-up';
 		let delbtnclass = dir? 'icon-sort-name-up': 'icon-sort-name-down';
-		event.target.setAttribute( 'title', sortmsg );
-		event.target.setAttribute( 'aria-label', sortmsg );
-		event.target.classList.remove( delbtnclass );
-		event.target.classList.add( addbtnclass );
+		button.setAttribute( 'title', sortmsg );
+		button.setAttribute( 'aria-label', sortmsg );
+		button.classList.remove( delbtnclass );
+		button.classList.add( addbtnclass );
 	} else if ( 'sortdistance' === sortby ) {
 		let sortmsg = dir? 'Sort by distance (farthest to nearest)': 'Sort by distance (nearest to farthest)';
-		event.target.setAttribute( 'title', sortmsg );
-		event.target.setAttribute( 'aria-label', sortmsg );
+		button.setAttribute( 'title', sortmsg );
+		button.setAttribute( 'aria-label', sortmsg );
         let sortAlphaButton = document.getElementById( 'sortalpha' );
 		sortAlphaButton.setAttribute( 'title', 'Sort alphabetically (ascending, a to z)' );
 		sortAlphaButton.setAttribute( 'aria-label', 'Sort alphabetically (ascending, a to z)' );

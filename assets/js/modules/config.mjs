@@ -38,6 +38,8 @@ export const spacefinder = {
     personMarker: null,
     personWatcher: false,
     geoActive: false,
+    /* the distance sort button started geolocation, so sort by distance when the position is found */
+    geoSortPending: false,
     watchID: false,
     permission: false,
 
