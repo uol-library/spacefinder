@@ -71,6 +71,10 @@ html.embed #maincontainer {
             fill: var(--topbar-color);
         }
     }
+    /* full height, so the logos are centred in the bar whatever their height */
+    nav {
+        height: 100%;
+    }
     nav>ul {
         list-style: none;
         display: flex;
