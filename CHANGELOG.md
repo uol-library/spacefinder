@@ -3,12 +3,11 @@
 Notable changes to the Spacefinder theme. For more detail, see the git
 history and the [documentation](docs/).
 
-## Unreleased (`develop`)
+## 1.0.0 (22 December 2026)
 
 A rewrite of the theme, so that it can show any number of datasets, not
 just study spaces. A site's study spaces data now lives in the site, not the
-theme (for Leeds, in
-[spacefinder.leeds.ac.uk](https://github.com/uol-library/spacefinder.leeds.ac.uk)).
+theme.
 
 ### Added
 
@@ -70,8 +69,7 @@ theme (for Leeds, in
 - Markers are clustered with
   [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster)
   2.0, which animates clusters splitting and merging, and makes them
-  buttons that screen readers announce as "N places". It replaces the
-  theme's own simple clusterer (`clusterer.mjs`).
+  buttons that screen readers announce as "N places".
 - The full screen button is Leaflet's own `FullscreenControl`, instead of
   the leaflet.fullscreen plugin. In an iframe without `allow="fullscreen"`
   it fills the iframe.
@@ -138,8 +136,6 @@ theme (for Leeds, in
 - The separate Search, List and Map views and their buttons in the top bar,
   and the `viewchange` event. The panel replaces them, and sends
   `sfpaneltoggle` when it opens or closes.
-- Leeds data, data scripts and scheduled jobs, which moved to the site's
-  repository.
 
 ## 0.9.1 (21 February 2023)
 

@@ -4,7 +4,7 @@ I'm really glad you're reading this, because we need volunteer developers to hel
 
 Here are some important resources:
 
-  * [Spacefinder wiki](https://github.com/uol-library/spacefinder/wiki) tells you about the project.
+- [Spacefinder wiki](https://github.com/uol-library/spacefinder/wiki) tells you about the project.
 
 ## Submitting changes
 
@@ -17,13 +17,14 @@ Always write a clear log message for your commits. One-line messages are fine fo
     > 
     > A paragraph describing what changed and its impact."
 ```
+
 ## Coding conventions
 
 Start reading our code and you'll get the hang of it. We optimize for readability:
 
-  * We indent using four spaces
-  * We ALWAYS put spaces after list items and method parameters (`[1, 2, 3]`, not `[1,2,3]`), around operators (`x += 1`, not `x+=1`), and around hash arrows.
-  * This is open source software. Consider the people who will read your code, and make it look nice for them.
+- We indent using four spaces
+- We ALWAYS put spaces after list items and method parameters (`[1, 2, 3]`, not `[1,2,3]`), around operators (`x += 1`, not `x+=1`), and around hash arrows.
+- This is open source software. Consider the people who will read your code, and make it look nice for them.
 
 Thanks,
 Peter Edwards, University of Leeds
