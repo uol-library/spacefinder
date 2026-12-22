@@ -1,0 +1,36 @@
+{%- comment -%}
+  The Content Security Policy for the app, on one line, from csp: in
+  _data/config.yml (see the Configuration guide). The theme's own sources
+  are always included: its CDNs (unpkg.com and cdn.jsdelivr.net, for the
+  modules, stylesheets and the service worker's copies of them), the map
+  tiles (OpenStreetMap, and Esri for the satellite view) and, with
+  google_analytics set, Google Analytics. csp: sources: adds a site's own,
+  for any directive.
+
+  Jekyll can't hash, so script-src and style-src end with the placeholders
+  'inline-script-hashes' and 'inline-style-hashes': a script run after the
+  build must replace them with the hashes of the inline <script> and <style>
+  elements in the built pages, or the browser blocks those elements.
+{%- endcomment -%}
+{%- assign extra = site.data.config.csp.sources -%}
+{%- assign ga = false -%}
+{%- if site.google_analytics and site.google_analytics != "" -%}{%- assign ga = true -%}{%- endif -%}
+{%- assign known = "default-src,script-src,style-src,img-src,font-src,connect-src,worker-src,manifest-src,object-src,base-uri,form-action,frame-ancestors" | split: "," -%}
+{%- capture policy -%}
+default-src 'self' {{ extra["default-src"] | join: " " }};
+script-src 'self' https://unpkg.com https://cdn.jsdelivr.net {% if ga %}https://www.googletagmanager.com {% endif %}'inline-script-hashes' 'report-sample' {{ extra["script-src"] | join: " " }};
+style-src 'self' https://unpkg.com https://cdn.jsdelivr.net 'inline-style-hashes' 'report-sample' {{ extra["style-src"] | join: " " }};
+img-src 'self' data: https://*.tile.openstreetmap.org https://server.arcgisonline.com {% if ga %}https://*.google-analytics.com https://*.googletagmanager.com {% endif %}{{ extra["img-src"] | join: " " }};
+font-src 'self' {{ extra["font-src"] | join: " " }};
+connect-src 'self' https://unpkg.com https://cdn.jsdelivr.net {% if ga %}https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com {% endif %}{{ extra["connect-src"] | join: " " }};
+worker-src 'self' {{ extra["worker-src"] | join: " " }};
+manifest-src 'self' {{ extra["manifest-src"] | join: " " }};
+object-src 'none';
+base-uri 'self';
+form-action 'self' {{ extra["form-action"] | join: " " }};
+frame-ancestors 'self' {{ site.data.config.embed.origins | join: " " }} {{ extra["frame-ancestors"] | join: " " }};
+{%- for directive in extra -%}
+{%- unless known contains directive[0] %} {{ directive[0] }} {{ directive[1] | join: " " }};{%- endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{- policy | strip_newlines | replace: ";", "; " | split: " " | join: " " | replace: " ;", ";" | strip -}}
