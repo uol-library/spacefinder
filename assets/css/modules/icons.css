@@ -35,78 +35,78 @@
   }
 }
 
-.icon-close::before { content: '\e800'; }
-.icon-coffee::before { content: '\e801'; }
-.icon-computer::before { content: '\e802'; }
-.icon-user::before { content: '\e803'; }
-.icon-address::before { content: '\e804'; }
-.icon-resize-full::before { content: '\e805'; }
-.icon-info-circled::before { content: '\e806'; }
-.icon-resize-small::before { content: '\e807'; }
-.icon-email::before { content: '\e808'; }
-.icon-sign-for-art::before { content: '\e809'; }
-.icon-desk::before { content: '\e80a'; }
-.icon-laptop::before { content: '\e80b'; }
-.icon-list::before { content: '\e80c'; }
-.icon-marker::before { content: '\e80d'; }
-.icon-music::before { content: '\e80e'; }
-.icon-no-wifi::before { content: '\e80f'; }
-.icon-phone::before { content: '\e810'; }
-.icon-power::before { content: '\e811'; }
-.icon-printer::before { content: '\e812'; }
-.icon-projector::before { content: '\e813'; }
-.icon-search::before { content: '\e814'; }
-.icon-sound-0::before { content: '\e815'; }
-.icon-sound-1::before { content: '\e816'; }
-.icon-sound-2::before { content: '\e817'; }
-.icon-sound-3::before { content: '\e818'; }
-.icon-sun::before { content: '\e819'; }
-.icon-time-long::before { content: '\e81a'; }
-.icon-time-short::before { content: '\e81b'; }
-.icon-toilet::before { content: '\e81c'; }
-.icon-whiteboard::before { content: '\e81d'; }
-.icon-wifi::before { content: '\e81e'; }
-.icon-tick::before { content: '\e81f'; }
-.icon-loading::before { content: '\e820'; }
-.icon-arrow-left::before { content: '\e821'; }
-.icon-arrow-up::before { content: '\e822'; }
-.icon-arrow-down::before { content: '\e823'; }
-.icon-arrow-right::before { content: '\e824'; }
-.icon-pencil::before { content: '\e825'; }
-.icon-callout::before { content: '\e826'; }
-.icon-drink::before { content: '\e827'; }
-.icon-disabled::before { content: '\e828'; }
-.icon-access::before { content: '\e829'; }
-.icon-views::before { content: '\e82a'; }
-.icon-bench::before { content: '\e82b'; }
-.icon-spacefinder::before { content: '\e82c'; }
-.icon-uol-logo-mark::before { content: '\e831'; }
-.icon-bluesky::before { content: '\e832'; }
-.icon-x::before { content: '\e833'; }
-.icon-water::before { content: '\e834'; }
-.icon-wrench::before { content: '\e835'; }
-.icon-prayer::before { content: '\e836'; }
-.icon-tree::before { content: '\e83f'; }
-.icon-public::before { content: '\e900'; }
-.icon-adjustable-furniture::before { content: '\e901'; }
-.icon-individual-space::before { content: '\e902'; }
-.icon-neutral-toilets::before { content: '\e903'; }
-.icon-bike-rack::before { content: '\e904'; }
-.icon-smoking-area::before { content: '\e905'; }
-.icon-baby-changing::before { content: '\e906'; }
-.icon-prayer-room::before { content: '\e907'; }
-.icon-disabled-parking::before { content: '\e908'; }
-.icon-disabled-toilet::before { content: '\e909'; }
-.icon-hearing-loop::before { content: '\e90a'; }
-.icon-my-location::before { content: '\e90b'; }
-.icon-link::before { content: '\f07b'; }
-.icon-direction::before { content: '\f124'; }
-.icon-sort-name-up::before { content: '\f15d'; }
-.icon-sort-name-down::before { content: '\f15e'; }
-.icon-heartbeat::before { content: '\f21e'; }
-.icon-universal-access::before { content: '\f29a'; }
-.icon-twitter::before { content: '\f309'; }
-.icon-facebook-squared::before { content: '\f30e'; }
-.icon-pinterest::before { content: '\f312'; }
-.icon-linkedin::before { content: '\f318'; }
-.icon-instagram::before { content: '\f32d'; }
+.icon-close::before { content: '\e800'; content: '\e800' / ''; }
+.icon-coffee::before { content: '\e801'; content: '\e801' / ''; }
+.icon-computer::before { content: '\e802'; content: '\e802' / ''; }
+.icon-user::before { content: '\e803'; content: '\e803' / ''; }
+.icon-address::before { content: '\e804'; content: '\e804' / ''; }
+.icon-resize-full::before { content: '\e805'; content: '\e805' / ''; }
+.icon-info-circled::before { content: '\e806'; content: '\e806' / ''; }
+.icon-resize-small::before { content: '\e807'; content: '\e807' / ''; }
+.icon-email::before { content: '\e808'; content: '\e808' / ''; }
+.icon-sign-for-art::before { content: '\e809'; content: '\e809' / ''; }
+.icon-desk::before { content: '\e80a'; content: '\e80a' / ''; }
+.icon-laptop::before { content: '\e80b'; content: '\e80b' / ''; }
+.icon-list::before { content: '\e80c'; content: '\e80c' / ''; }
+.icon-marker::before { content: '\e80d'; content: '\e80d' / ''; }
+.icon-music::before { content: '\e80e'; content: '\e80e' / ''; }
+.icon-no-wifi::before { content: '\e80f'; content: '\e80f' / ''; }
+.icon-phone::before { content: '\e810'; content: '\e810' / ''; }
+.icon-power::before { content: '\e811'; content: '\e811' / ''; }
+.icon-printer::before { content: '\e812'; content: '\e812' / ''; }
+.icon-projector::before { content: '\e813'; content: '\e813' / ''; }
+.icon-search::before { content: '\e814'; content: '\e814' / ''; }
+.icon-sound-0::before { content: '\e815'; content: '\e815' / ''; }
+.icon-sound-1::before { content: '\e816'; content: '\e816' / ''; }
+.icon-sound-2::before { content: '\e817'; content: '\e817' / ''; }
+.icon-sound-3::before { content: '\e818'; content: '\e818' / ''; }
+.icon-sun::before { content: '\e819'; content: '\e819' / ''; }
+.icon-time-long::before { content: '\e81a'; content: '\e81a' / ''; }
+.icon-time-short::before { content: '\e81b'; content: '\e81b' / ''; }
+.icon-toilet::before { content: '\e81c'; content: '\e81c' / ''; }
+.icon-whiteboard::before { content: '\e81d'; content: '\e81d' / ''; }
+.icon-wifi::before { content: '\e81e'; content: '\e81e' / ''; }
+.icon-tick::before { content: '\e81f'; content: '\e81f' / ''; }
+.icon-loading::before { content: '\e820'; content: '\e820' / ''; }
+.icon-arrow-left::before { content: '\e821'; content: '\e821' / ''; }
+.icon-arrow-up::before { content: '\e822'; content: '\e822' / ''; }
+.icon-arrow-down::before { content: '\e823'; content: '\e823' / ''; }
+.icon-arrow-right::before { content: '\e824'; content: '\e824' / ''; }
+.icon-pencil::before { content: '\e825'; content: '\e825' / ''; }
+.icon-callout::before { content: '\e826'; content: '\e826' / ''; }
+.icon-drink::before { content: '\e827'; content: '\e827' / ''; }
+.icon-disabled::before { content: '\e828'; content: '\e828' / ''; }
+.icon-access::before { content: '\e829'; content: '\e829' / ''; }
+.icon-views::before { content: '\e82a'; content: '\e82a' / ''; }
+.icon-bench::before { content: '\e82b'; content: '\e82b' / ''; }
+.icon-spacefinder::before { content: '\e82c'; content: '\e82c' / ''; }
+.icon-uol-logo-mark::before { content: '\e831'; content: '\e831' / ''; }
+.icon-bluesky::before { content: '\e832'; content: '\e832' / ''; }
+.icon-x::before { content: '\e833'; content: '\e833' / ''; }
+.icon-water::before { content: '\e834'; content: '\e834' / ''; }
+.icon-wrench::before { content: '\e835'; content: '\e835' / ''; }
+.icon-prayer::before { content: '\e836'; content: '\e836' / ''; }
+.icon-tree::before { content: '\e83f'; content: '\e83f' / ''; }
+.icon-public::before { content: '\e900'; content: '\e900' / ''; }
+.icon-adjustable-furniture::before { content: '\e901'; content: '\e901' / ''; }
+.icon-individual-space::before { content: '\e902'; content: '\e902' / ''; }
+.icon-neutral-toilets::before { content: '\e903'; content: '\e903' / ''; }
+.icon-bike-rack::before { content: '\e904'; content: '\e904' / ''; }
+.icon-smoking-area::before { content: '\e905'; content: '\e905' / ''; }
+.icon-baby-changing::before { content: '\e906'; content: '\e906' / ''; }
+.icon-prayer-room::before { content: '\e907'; content: '\e907' / ''; }
+.icon-disabled-parking::before { content: '\e908'; content: '\e908' / ''; }
+.icon-disabled-toilet::before { content: '\e909'; content: '\e909' / ''; }
+.icon-hearing-loop::before { content: '\e90a'; content: '\e90a' / ''; }
+.icon-my-location::before { content: '\e90b'; content: '\e90b' / ''; }
+.icon-link::before { content: '\f07b'; content: '\f07b' / ''; }
+.icon-direction::before { content: '\f124'; content: '\f124' / ''; }
+.icon-sort-name-up::before { content: '\f15d'; content: '\f15d' / ''; }
+.icon-sort-name-down::before { content: '\f15e'; content: '\f15e' / ''; }
+.icon-heartbeat::before { content: '\f21e'; content: '\f21e' / ''; }
+.icon-universal-access::before { content: '\f29a'; content: '\f29a' / ''; }
+.icon-twitter::before { content: '\f309'; content: '\f309' / ''; }
+.icon-facebook-squared::before { content: '\f30e'; content: '\f30e' / ''; }
+.icon-pinterest::before { content: '\f312'; content: '\f312' / ''; }
+.icon-linkedin::before { content: '\f318'; content: '\f318' / ''; }
+.icon-instagram::before { content: '\f32d'; content: '\f32d' / ''; }

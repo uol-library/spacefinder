@@ -38,7 +38,8 @@
         overflow: hidden;
         #map {
             height: 100%;
-            &:focus {
+            /* no outline when the map is clicked: keyboard focus has one (map.css) */
+            &:focus:not(:focus-visible) {
                 outline:none;
             }
         }

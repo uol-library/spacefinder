@@ -98,6 +98,7 @@
     text-align: left;
     &::after {
         content: "\e823"; /* arrow-down (see icons.css) */
+        content: "\e823" / "";
         position:absolute;
         right: 0;
         top: 0;
@@ -115,6 +116,7 @@
         background: var(--active-place-bg);
 		&::after {
 			content: "\e822"; /* arrow-up */
+			content: "\e822" / "";
 		}
     }
 }
@@ -152,6 +154,7 @@
         cursor: pointer;
         &.icon-remove:after {
             content: '\e800'; /* close */
+            content: '\e800' / '';
             margin-left: .5rem;
             font-size: .8rem;
         }
@@ -181,10 +184,12 @@
             }
             &:before {
                 content: '\e803'; /* user */
+                content: '\e803' / '';
                 font-size: 14px;
             }
             &:after {
                 content: '\e80d'; /* marker */
+                content: '\e80d' / '';
                 font-size: 14px;
             }
             &[data-sortdir="desc"] {
@@ -193,6 +198,7 @@
                 }
                 &:before {
                     content: '\e80d'; /* marker */
+                    content: '\e80d' / '';
                     font-size: 24px;
                 }
             }
@@ -202,6 +208,7 @@
                 }
                 &:before {
                     content: '\e80d'; /* marker */
+                    content: '\e80d' / '';
                     font-size: 12px;
                 }
             }

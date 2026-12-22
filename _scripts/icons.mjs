@@ -89,7 +89,9 @@ const ttf = Buffer.from(svg2ttf(svgFont, { ts: 0 }).buffer);
 const woff2 = Buffer.from(await compress(ttf));
 const version = crypto.createHash('sha256').update(woff2).digest('hex').slice(0, 8);
 
-const classes = sorted.map(([name, code]) => `.icon-${name}::before { content: '\\${code}'; }`).join('\n');
+/* the second content gives the icon empty alternative text, so screen readers don't read the glyph
+   as part of an element's text (e.g. a heading); browsers that don't support it use the first */
+const classes = sorted.map(([name, code]) => `.icon-${name}::before { content: '\\${code}'; content: '\\${code}' / ''; }`).join('\n');
 const css = fs.readFileSync(TEMPLATE, 'utf8')
     .replaceAll('{{version}}', version)
     .replace('{{icons}}', classes);

@@ -2,8 +2,10 @@
     position: relative;
     overflow: hidden;
     border: 1px solid transparent;
+    /* keyboard focus on the map (the arrow keys pan it): inset, as #spacefinder hides anything outside the map */
     &:focus-visible {
-        border: 1px solid rgba( var(--place-icon-stroke), 0.6 );
+        outline: 3px solid var(--filter-button-border-focus);
+        outline-offset: -3px;
     }
     .leaflet-control-attribution > a {
         color: var(--link-color);

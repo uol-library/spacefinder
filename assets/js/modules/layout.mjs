@@ -85,6 +85,18 @@ export class PanelToggleControl extends Control {
 export function addPanel( map ) {
     spacefinder.panelControl = new PanelControl( { position: 'topleft' } ).addTo( map );
     spacefinder.panelToggleControl = new PanelToggleControl( { position: 'topleft' } ).addTo( map );
+    /**
+     * Leaflet puts the controls after the map's panes, so the keyboard reaches
+     * every marker before the search and the list. Move them before the panes
+     * (after the map's hidden heading): they're positioned over the map, so
+     * this only changes the order they're reached in.
+     */
+    const mapContainer = map.getContainer();
+    const controls = mapContainer.querySelector( ':scope > .leaflet-control-container' );
+    const panes = mapContainer.querySelector( ':scope > .leaflet-pane' );
+    if ( controls && panes ) {
+        mapContainer.insertBefore( controls, panes );
+    }
     setPanelState( window.innerWidth >= spacefinder.breakpoints.small );
 }
 

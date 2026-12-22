@@ -332,7 +332,7 @@ class MapTypeControl extends Control {
  */
 function getSVGIcon( c ) {
 	return new DivIcon({
-  		html: `<svg width="32" height="32" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="10" stroke-width="6"></circle></svg>`,
+  		html: `<svg width="32" height="32" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="10" stroke-width="6"></circle></svg>`,
 		className: c,
   		iconSize: [32, 32],
   		iconAnchor: [16, 16]
