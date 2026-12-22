@@ -90,10 +90,11 @@ theme (for Leeds, in
   local function of the same name stopped any events reaching Google
   Analytics, and logged them in the console instead. The selection source
   `load` is now `route`.
-- **Cookie consent:** CookieConsent 3.1.0 (from 2.8.6), loaded through the
+- **Cookie consent:** CookieConsent 3.3.1 (from 2.8.6), loaded through the
   import map, with its stylesheet. The banner was never shown before, as
   there was no stylesheet, so nothing that needs consent was ever used.
-  Analytics scripts use `data-category="analytics"`, and a button with
+  Analytics scripts use `data-category="analytics"` and `data-src`, so the
+  HTML is valid until they're loaded, and a button with
   `data-cc="show-preferencesModal"` opens the preferences. The banner no
   longer says that cookies are set automatically for a pilot.
 - The panel's text is in PT Sans, like the rest of the page, not the map's
@@ -117,6 +118,20 @@ theme (for Leeds, in
 - Switching dataset while the map was zooming to a place could open that
   place's popup afterwards, and select the place with the same ID in the
   new dataset.
+- **Accessibility**, from testing the live Leeds site with axe-core, the
+  Nu HTML Checker and the browser's accessibility tree:
+  - Filter groups that start closed kept `aria-hidden="true"` when opened,
+    so screen readers couldn't reach their options. They now use only
+    `hidden`.
+  - Icon font glyphs have empty alternative text, so screen readers don't
+    read them as part of headings and other text.
+  - The information dialogs have `role="dialog"` in the markup, the About
+    dialog's description is its own, and their `<article>` no longer has
+    `role="document"`, which made its header a second banner landmark.
+  - The map has a clear outline when it has keyboard focus.
+  - The marker SVGs are hidden from assistive technology.
+  - The map's controls, including the panel with the search and the list,
+    come before the markers in the tab order.
 
 ### Removed
 

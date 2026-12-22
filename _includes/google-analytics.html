@@ -1,4 +1,8 @@
-    <script type="text/plain" data-category="analytics" src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}" defer></script>
+{%- comment -%}
+  Google Analytics, loaded by the cookie consent (cookieconsent.mjs) once analytics cookies are accepted. data-src, not src,
+  keeps the HTML valid until then; the library turns it into src. No defer: a script added by JavaScript doesn't block anyway.
+{%- endcomment %}
+    <script type="text/plain" data-category="analytics" data-src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
     <script type="text/plain" data-category="analytics">
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}

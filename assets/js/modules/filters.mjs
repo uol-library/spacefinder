@@ -193,7 +193,6 @@ function renderFilters() {
                 fs.classList.add( 'accordion' );
                 ld.innerHTML = '<button type="button" class="accordion-trigger" id="trigger-' + filter.key + '" aria-controls="filters-' + filter.key + '" aria-expanded="' + ( filter.open ? 'true': 'false' ) + '" tabindex="0"><span>' + filter.label + '</span></button>';
                 fl.classList.add( 'accordion-content' );
-                fl.setAttribute( 'aria-hidden', ( filter.open ? 'false': 'true' ) );
                 fl.setAttribute( 'aria-labelledby', 'trigger-' + filter.key );
                 if ( ! filter.open ) {
                     fl.setAttribute( 'hidden', '' );
