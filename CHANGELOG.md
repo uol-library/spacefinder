@@ -65,7 +65,8 @@ theme.
   sources, such as the sites allowed to embed the app. Inline scripts and
   styles are allowed by hashes, which a script adds after the build. The
   include also sends `Referrer-Policy` and a `Permissions-Policy` that
-  turns off features the app doesn't use. See
+  turns off features the app doesn't use. The import map has `integrity`
+  hashes for the CDN modules, as the stylesheets already did. See
   [Configuration](docs/guides/configuration.md#content-security-policy).
 
 ### Changed

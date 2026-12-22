@@ -110,11 +110,12 @@ tells browsers where the app may load scripts, styles, images and data
 from, and which pages may show it in an iframe, so that injected code
 can't run.
 
-- `_includes/csp/policy.txt` writes the policy. It always allows the
-  site itself, the theme's CDNs (unpkg.com and cdn.jsdelivr.net), the map
-  tiles (OpenStreetMap and Esri) and, with `google_analytics` set, Google
-  Analytics. Pages from the site itself and from `embed: origins` may show
-  the app in an iframe.
+- `_includes/csp/policy.txt` writes the policy. Its `default-src` is
+  `'none'`, so each kind of resource is allowed only by its own directive.
+  It allows the site itself, the theme's CDNs (unpkg.com and
+  cdn.jsdelivr.net), the map tiles (OpenStreetMap and Esri) and, with
+  `google_analytics` set, Google Analytics. Pages from the site itself and
+  from `embed: origins` may show the app in an iframe.
 - `sources` adds a site's own sources to any directive (`img-src`,
   `connect-src`, `frame-ancestors` and so on), for example for images on
   another server.
@@ -153,6 +154,14 @@ inline `<script>` and `<style>` elements in the built pages. Until it does,
 the browser blocks those elements. For Leeds, this is
 `_scripts/csp-hashes.js` in
 [spacefinder.leeds.ac.uk](https://github.com/uol-library/spacefinder.leeds.ac.uk).
+
+The CSP only limits which hosts scripts come from. The CDN files are also
+checked by their content: the stylesheets have `integrity` attributes, and
+the import map in `_includes/foot.html` has an `integrity` hash for each
+module, so a browser won't run a file that has changed on the CDN. When a
+library is upgraded, its hash has to be updated too (the command is in a
+comment above the import map). Google Analytics' `gtag.js` has no hash, as
+Google changes it often.
 
 The app doesn't use inline `style` attributes, inline event handlers
 (`onclick`) or `eval`, so the policy doesn't need `'unsafe-inline'` or

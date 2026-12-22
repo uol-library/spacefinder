@@ -29,6 +29,10 @@
 
 {% include modal-includes.html %}
 
+{%- comment -%}
+  The import map's integrity hashes (sha384) stop browsers running a CDN file that has changed. When a
+  version changes, update its hash: curl -sL <url> | openssl dgst -sha384 -binary | base64 -w0
+{%- endcomment %}
 <script type="importmap">
 {
   "imports": {
@@ -37,6 +41,13 @@
     "leaflet.locatecontrol": "https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.91.0/dist/L.Control.Locate.esm.js",
     "a11y-dialog": "https://cdn.jsdelivr.net/npm/a11y-dialog@8.1.5/dist/a11y-dialog.esm.js",
     "vanilla-cookieconsent": "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.1/dist/cookieconsent.esm.js"
+  },
+  "integrity": {
+    "https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.js": "sha384-DjSY//t/UKdekxAlB4SJcjcIqTSl/J3Rp5lH0XOWretH2GU3T6hNwIGtLYUqrack",
+    "https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster.js": "sha384-EYdenaPKOagdls3CdlKqY8ceCZSTYC/ZxDzjcOhd7HfCQ7oYTu2dL2jLig84VnVp",
+    "https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.91.0/dist/L.Control.Locate.esm.js": "sha384-WK6fGTBJyC3yTVqaBSb8rMIhRtQvu9HuJdPL8w1W58NBmJBIuOOO3c903SAHFQY3",
+    "https://cdn.jsdelivr.net/npm/a11y-dialog@8.1.5/dist/a11y-dialog.esm.js": "sha384-170DYcZRwZkn1ajdERgRF/Q/4l5HugfO7lcAexN/EjYkDYkhL565RGcfPpKdxegE",
+    "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.1/dist/cookieconsent.esm.js": "sha384-mjC67WGCs1i+OPR8hwoEPF58DRcVysoR54RtFa5rYjuxOLUlphKodCT086e1Gq57"
   }
 }
 </script>
