@@ -2,7 +2,7 @@
 
 Version 1.0.0 is a rewrite of the Spacefinder theme to use Leaflet 2 and ESM. 
 
-1. **Multiple datasets.** A site can show several datasets, each in its own folder with JSON-LD data, optional filters and a JavaScript module, listed under `datasources` in `_data/config.yml`. Visitors switch between them without reloading the page. See [Adding a dataset](docs/guides/adding-a-dataset.md).
+1. **Multiple datasets.** A site can show several datasets, each in its own folder with JSON-LD data, optional filters and a JavaScript module, listed under `datasources` in `_data/config.yml`. Visitors switch between them without reloading the page. See [Adding a dataset](https://uol-library.github.io/spacefinder/guides/adding-a-dataset.html).
 
 2. **A new layout.** The map fills the window. The list, search and filters are in a panel beside it, which opens and closes. The filters open over the list and show how many are in use. The separate Search, List and Map views have gone.
 
@@ -14,11 +14,11 @@ Version 1.0.0 is a rewrite of the Spacefinder theme to use Leaflet 2 and ESM.
    - `?embed` hides the top bar and footer.
    - A JavaScript API (`window.spacefinderAPI`), public events and a `postMessage` bridge let the host page select places, set filters and switch datasets.
 
-   See [Embedding the app](docs/guides/embedding.md).
+   See [Embedding the app](https://uol-library.github.io/spacefinder/guides/embedding.html).
 
 6. **Fresher saved data.** Data saved in the browser is only used by the build that saved it, so a new deployment always brings new data. `cacheRefresh` (e.g. `"monday 06:00"`) can keep it until the next weekly update.
 
-7. **Works offline.** With `serviceWorker: true` in `_data/config.yml` and a copy of the theme's `sw.js` at the root of the site, a service worker keeps a copy of the app's files, so it opens without a connection, for example from a phone's home screen. Online, the site's own files still come from the network, so a new deployment is seen straight away. Like the saved data, it is only used if the visitor accepts performance cookies. See [Configuration](docs/guides/configuration.md#using-the-app-offline).
+7. **Works offline.** With `serviceWorker: true` in `_data/config.yml` and a copy of the theme's `sw.js` at the root of the site, a service worker keeps a copy of the app's files, so it opens without a connection, for example from a phone's home screen. Online, the site's own files still come from the network, so a new deployment is seen straight away. Like the saved data, it is only used if the visitor accepts performance cookies. See [Configuration](https://uol-library.github.io/spacefinder/guides/configuration.html#using-the-app-offline).
 
 8. **A smaller icon font.** The icon font is built from SVG files by `npm run icons`, instead of with Fontello. Only a WOFF2 font is made, 9.6 KB instead of 15 KB.
 
