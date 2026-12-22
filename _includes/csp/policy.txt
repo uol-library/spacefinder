@@ -17,7 +17,7 @@
 {%- if site.google_analytics and site.google_analytics != "" -%}{%- assign ga = true -%}{%- endif -%}
 {%- assign known = "default-src,script-src,style-src,img-src,font-src,connect-src,worker-src,manifest-src,object-src,base-uri,form-action,frame-ancestors" | split: "," -%}
 {%- capture policy -%}
-default-src 'self' {{ extra["default-src"] | join: " " }};
+default-src 'none' {{ extra["default-src"] | join: " " }};
 script-src 'self' https://unpkg.com https://cdn.jsdelivr.net {% if ga %}https://www.googletagmanager.com {% endif %}'inline-script-hashes' 'report-sample' {{ extra["script-src"] | join: " " }};
 style-src 'self' https://unpkg.com https://cdn.jsdelivr.net 'inline-style-hashes' 'report-sample' {{ extra["style-src"] | join: " " }};
 img-src 'self' data: https://*.tile.openstreetmap.org https://server.arcgisonline.com {% if ga %}https://*.google-analytics.com https://*.googletagmanager.com {% endif %}{{ extra["img-src"] | join: " " }};
