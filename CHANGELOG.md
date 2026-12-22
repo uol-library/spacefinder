@@ -58,6 +58,13 @@ theme.
   without a connection, if the visitor accepts performance cookies. The
   site needs a copy of the theme's `sw.js` at its root. See [Configuration](docs/guides/configuration.md#using-the-app-offline).
   `npm run test:offline` tests it.
+- **Content Security Policy:** `csp` in `_data/config.yml` and the
+  `csp/htaccess.txt` include write a policy for the site's `.htaccess`,
+  covering the CDNs, map tiles and Google Analytics that the theme uses.
+  It is report-only unless `mode: "enforce"` is set, and `sources` adds
+  sources, such as the sites allowed to embed the app. Inline scripts and
+  styles are allowed by hashes, which a script adds after the build. See
+  [Configuration](docs/guides/configuration.md#content-security-policy).
 
 ### Changed
 
