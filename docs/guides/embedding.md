@@ -130,7 +130,7 @@ iframe and follow what its users do.
 Add `?embed` to the iframe's URL:
 
 ```html
-<iframe src="https://spacefinder.example.ac.uk/?embed" allow="fullscreen geolocation"></iframe>
+<iframe src="https://spacefinder.example.ac.uk/?embed" allow="fullscreen; geolocation"></iframe>
 ```
 
 With `?embed`, the app:
@@ -167,7 +167,7 @@ to the call. The answer has the same `id`, and either the method's
 has loaded.
 
 ```html
-<iframe id="spacefinder" src="https://spacefinder.example.ac.uk/?embed" allow="fullscreen geolocation"></iframe>
+<iframe id="spacefinder" src="https://spacefinder.example.ac.uk/?embed" allow="fullscreen; geolocation"></iframe>
 <script>
 const app = document.getElementById( 'spacefinder' );
 const origin = 'https://spacefinder.example.ac.uk';
@@ -210,5 +210,7 @@ Each of the app's [events](#events) is sent to the page as a message with
 `app: 'spacefinder'`, `type: 'event'`, the event's `name` and its `detail`,
 as in the example above. Check the message's origin before using it.
 
-The iframe needs `allow="fullscreen"` for the map's full screen button to
-work, and `allow="geolocation"` for the app to use the user's location.
+The iframe needs `allow="fullscreen; geolocation"`: `fullscreen` for the
+map's full screen button, and `geolocation` for the app to use the user's
+location. Separate the features with a semicolon: with a space
+(`"fullscreen geolocation"`), the browser allows neither.
