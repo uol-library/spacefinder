@@ -55,12 +55,6 @@
             fill: rgb(var(--place-icon-fill));
         }
     }
-    .locate-control-locate-location {
-        circle {
-            stroke: rgb(var(--person-icon-stroke));
-            fill: rgb(var(--person-icon-fill));
-        }
-    }
     .marker-cluster-small,
     .marker-cluster-medium,
     .marker-cluster-large {

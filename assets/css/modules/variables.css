@@ -119,8 +119,6 @@
     --place-icon-fill: 199, 0, 0;
     --place-icon-stroke: 145, 0, 0;
     --place-icon-text: #fff;
-    --person-icon-fill: 26, 132, 199;
-    --person-icon-stroke: 0, 58, 82;
 }
 /**
 * Cookie consent (CookieConsent 3 sets its defaults on #cc-main, so they are
