@@ -102,6 +102,10 @@ theme.
   HTML is valid until they're loaded, and a button with
   `data-cc="show-preferencesModal"` opens the preferences. The banner no
   longer says that cookies are set automatically for a pilot.
+- **Google Analytics cookies** are set on the site's own host
+  (`cookie_domain: 'none'`), not the parent domain, so browsers no longer
+  refuse attempts on a public suffix such as `ac.uk`. Rejecting analytics
+  after accepting it deletes them and reloads the page.
 - The panel's text is in PT Sans, like the rest of the page, not the map's
   font (Helvetica or Arial). The buttons in the message about the search
   and filters in use are the same size as the text around them.
