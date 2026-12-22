@@ -160,13 +160,3 @@
     --cc-webkit-scrollbar-bg: #cac2ba;
     --cc-webkit-scrollbar-hover-bg: #b7aaa4;
 }
-/**
-* Dark mode variables
-*/
-@media (prefers-color-scheme: dark) {
-    :where(body) {
-    }
-}
-:where(body.dark) {
-}
-

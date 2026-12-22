@@ -93,10 +93,4 @@
         stroke-opacity: 0.6;
         stroke-width: 1px;
     }
-    .leaflet-container:fullscreen,
-    .leaflet-container:-webkit-full-screen,
-    .leaflet-container.leaflet-pseudo-fullscreen {
-        width:100%!important;
-        height:100%!important;
-    }
 }
