@@ -1,13 +1,21 @@
 {%- comment -%}
-  The Content Security Policy header for Apache, for a site's .htaccess
-  (which needs front matter, so that Jekyll processes it):
+  Security headers for Apache, for a site's .htaccess (which needs front
+  matter, so that Jekyll processes it):
     {% include csp/htaccess.txt %}
-  Nothing, without csp: in _data/config.yml. With mode: "enforce" the policy
-  is enforced; otherwise it's report-only, so the browser only reports
-  (in its console) what it would block. Needs mod_headers.
-{%- endcomment -%}
-{%- if site.data.config.csp -%}
+  Always sends Referrer-Policy and Permissions-Policy. Permissions-Policy
+  turns off features the app doesn't use, and allows geolocation (the
+  locate control and sorting by distance) and full screen for the site
+  itself; the motion sensors are left alone, as the locate control's
+  compass uses them. In an iframe, the page that embeds the app also has
+  to allow geolocation and fullscreen.
+  With csp: in _data/config.yml, also sends the Content Security Policy:
+  enforced with mode: "enforce", otherwise report-only, so the browser
+  only reports (in its console) what it would block. Needs mod_headers.
+{%- endcomment %}
 <IfModule mod_headers.c>
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), display-capture=(), geolocation=(self), fullscreen=(self)"
+{%- if site.data.config.csp %}
     Header always set {% if site.data.config.csp.mode == "enforce" %}Content-Security-Policy{% else %}Content-Security-Policy-Report-Only{% endif %} "{% include csp/policy.txt %}"
+{%- endif %}
 </IfModule>
-{%- endif -%}

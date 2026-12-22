@@ -125,13 +125,24 @@ can't run.
   enforce once the reports are clear.
 
 On Apache, give the site's `.htaccess` front matter, so that Jekyll
-processes it, and include the header (it needs `mod_headers`):
+processes it, and include the headers (they need `mod_headers`):
 
 ```apache
 ---
 ---
 {% raw %}{% include csp/htaccess.txt %}{% endraw %}
 ```
+
+The include also sends two other security headers, with or without `csp:`:
+
+- `Referrer-Policy: strict-origin-when-cross-origin`: other sites see only
+  the app's origin, not the route (which can name a place) in its URL.
+- `Permissions-Policy`: turns off the camera, microphone, payments, USB
+  and screen capture, and allows geolocation (the locate control and
+  sorting by distance) and full screen for the site itself. The motion
+  sensors are left alone, as the locate control's compass uses them. A
+  page that shows the app in an iframe still has to allow geolocation and
+  full screen itself (`allow="fullscreen; geolocation"`).
 
 The inline scripts and styles (the `?embed` check, the import map, the
 analytics snippet, and anything in `custom-head.html`) are allowed by their

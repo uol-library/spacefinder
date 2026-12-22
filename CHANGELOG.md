@@ -63,7 +63,9 @@ theme.
   covering the CDNs, map tiles and Google Analytics that the theme uses.
   It is report-only unless `mode: "enforce"` is set, and `sources` adds
   sources, such as the sites allowed to embed the app. Inline scripts and
-  styles are allowed by hashes, which a script adds after the build. See
+  styles are allowed by hashes, which a script adds after the build. The
+  include also sends `Referrer-Policy` and a `Permissions-Policy` that
+  turns off features the app doesn't use. See
   [Configuration](docs/guides/configuration.md#content-security-policy).
 
 ### Changed
