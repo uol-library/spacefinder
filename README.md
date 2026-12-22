@@ -27,7 +27,7 @@ Spacefinder's icons are in a font, built from the SVG files in `_icons/`: `_icon
 
 ## Changelog
 
-### 1.0 (7/12/2026)
+### 1.0 (22/12/2026)
 
 * refactor of Javascript to use Leaflet 2.0 and ESM
 * separation of data from the interface components to allow additional datasets to be loaded into the application

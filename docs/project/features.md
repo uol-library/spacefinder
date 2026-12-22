@@ -1,10 +1,10 @@
 ---
-title: Features
+title: Changes to original features
 parent: Project
 nav_order: 3
 ---
 
-# Features
+# Changes to original features
 
 ## Development goals
 

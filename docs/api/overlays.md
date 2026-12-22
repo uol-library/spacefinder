@@ -54,11 +54,16 @@ so they can also be styled with CSS.
 
 **Exports:** nothing (this module sets up event listeners when it is imported)
 
+## Classes
+
+* [OverlayIcon](#OverlayIcon)
+
 ## Functions
 
 * [loadOverlays(key)](#loadOverlays)
 * [getOverlay(file, url, geojson)](#getOverlay) ⇒ <code>Object</code>
 * [getMarkerHTML(category)](#getMarkerHTML) ⇒ <code>String</code>
+* [setOverlayColours(root)](#setOverlayColours)
 * [getMarkerIcon(category)](#getMarkerIcon) ⇒ <code>DivIcon</code>
 * [renderOverlays(key)](#renderOverlays)
 * [showOverlay(name)](#showOverlay)
@@ -66,6 +71,12 @@ so they can also be styled with CSS.
 * [setPressed(name, pressed)](#setPressed)
 * [unloadOverlays()](#unloadOverlays)
 
+<a name="OverlayIcon"></a>
+
+## OverlayIcon
+A DivIcon that sets the colours in its HTML (see setOverlayColours)
+
+**Kind**: global class  
 <a name="loadOverlays"></a>
 
 ## loadOverlays(key)
@@ -101,6 +112,20 @@ HTML for a category's marker: its icon on a circle of its colour
 | Param | Type | Description |
 | --- | --- | --- |
 | category | <code>Object</code> | { icon, colour } |
+
+<a name="setOverlayColours"></a>
+
+## setOverlayColours(root)
+Sets the --overlay-colour of each element with a data-overlay-colour
+attribute. The colours aren't written into the HTML as style attributes,
+because a Content Security Policy blocks those, but setting them from a
+script is allowed.
+
+**Kind**: global function  
+
+| Param | Type |
+| --- | --- |
+| root | <code>Element</code> | 
 
 <a name="getMarkerIcon"></a>
 

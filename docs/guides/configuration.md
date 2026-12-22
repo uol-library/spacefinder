@@ -93,6 +93,62 @@ Optional. The origins of pages that can show the app in an iframe and
 control it with `postMessage`. See
 [Embedding the app](embedding.html#in-an-iframe).
 
+## Content Security Policy
+
+```yaml
+csp:
+  mode: "report-only"
+  sources:
+    frame-ancestors:
+      - "https://*.example.ac.uk"
+    img-src:
+      - "https://images.example.ac.uk"
+```
+
+Optional. A [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP)
+tells browsers where the app may load scripts, styles, images and data
+from, and which pages may show it in an iframe, so that injected code
+can't run.
+
+- `_includes/csp/policy.txt` writes the policy. It always allows the
+  site itself, the theme's CDNs (unpkg.com and cdn.jsdelivr.net), the map
+  tiles (OpenStreetMap and Esri) and, with `google_analytics` set, Google
+  Analytics. Pages from the site itself and from `embed: origins` may show
+  the app in an iframe.
+- `sources` adds a site's own sources to any directive (`img-src`,
+  `connect-src`, `frame-ancestors` and so on), for example for images on
+  another server.
+- `mode`: `"report-only"` (the default) sends
+  `Content-Security-Policy-Report-Only`, so browsers only report in their
+  console what the policy would block. `"enforce"` sends
+  `Content-Security-Policy`, which blocks it. Start with report-only, and
+  enforce once the reports are clear.
+
+On Apache, give the site's `.htaccess` front matter, so that Jekyll
+processes it, and include the header (it needs `mod_headers`):
+
+```apache
+---
+---
+{% raw %}{% include csp/htaccess.txt %}{% endraw %}
+```
+
+The inline scripts and styles (the `?embed` check, the import map, the
+analytics snippet, and anything in `custom-head.html`) are allowed by their
+hashes, which Jekyll can't work out. So `script-src` and `style-src` end
+with the placeholders `'inline-script-hashes'` and `'inline-style-hashes'`,
+and a script run after each build must replace them with the hashes of the
+inline `<script>` and `<style>` elements in the built pages. Until it does,
+the browser blocks those elements. For Leeds, this is
+`_scripts/csp-hashes.js` in
+[spacefinder.leeds.ac.uk](https://github.com/uol-library/spacefinder.leeds.ac.uk).
+
+The app doesn't use inline `style` attributes, inline event handlers
+(`onclick`) or `eval`, so the policy doesn't need `'unsafe-inline'` or
+`'unsafe-eval'`. Keep it that way: a dataset module that writes
+`style="…"` into its HTML is blocked, so set styles from the script instead
+(`element.style.setProperty()`).
+
 ## Data directory
 
 ```yaml

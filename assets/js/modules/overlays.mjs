@@ -138,8 +138,32 @@ function getOverlay( file, url, geojson ) {
  * @return {String}
  */
 function getMarkerHTML( category ) {
-    let colour = category.colour ? ' style="--overlay-colour: ' + escapeHTML( category.colour ) + '"': '';
+    let colour = category.colour ? ' data-overlay-colour="' + escapeHTML( category.colour ) + '"': '';
     return '<span class="overlay-marker ' + escapeHTML( category.icon || '' ) + '"' + colour + ' aria-hidden="true"></span>';
+}
+
+/**
+ * Sets the --overlay-colour of each element with a data-overlay-colour
+ * attribute. The colours aren't written into the HTML as style attributes,
+ * because a Content Security Policy blocks those, but setting them from a
+ * script is allowed.
+ * @param {Element} root
+ */
+function setOverlayColours( root ) {
+    root.querySelectorAll( '[data-overlay-colour]' ).forEach( element => {
+        element.style.setProperty( '--overlay-colour', element.getAttribute( 'data-overlay-colour' ) );
+    });
+}
+
+/**
+ * A DivIcon that sets the colours in its HTML (see setOverlayColours)
+ */
+class OverlayIcon extends DivIcon {
+    createIcon( oldIcon ) {
+        const icon = super.createIcon( oldIcon );
+        setOverlayColours( icon );
+        return icon;
+    }
 }
 
 /**
@@ -148,7 +172,7 @@ function getMarkerHTML( category ) {
  * @return {DivIcon}
  */
 function getMarkerIcon( category ) {
-    return new DivIcon({
+    return new OverlayIcon({
         html: getMarkerHTML( category ),
         className: 'sf-overlay-icon',
         iconSize: [ 26, 26 ],
@@ -173,7 +197,7 @@ function renderOverlays( key ) {
     }
     html += '<ul>';
     overlays.forEach( overlay => {
-        let colour = overlay.colour ? ' style="--overlay-colour: ' + escapeHTML( overlay.colour ) + '"': '';
+        let colour = overlay.colour ? ' data-overlay-colour="' + escapeHTML( overlay.colour ) + '"': '';
         html += '<li class="overlay overlay-' + escapeHTML( overlay.name ) + '"' + colour + '>';
         html += '<button class="overlay-toggle" data-overlay="' + escapeHTML( overlay.name ) + '" aria-pressed="false" title="Show this on the map">' + escapeHTML( overlay.title ) + '</button> ';
         if ( overlay.description ) {
@@ -191,6 +215,7 @@ function renderOverlays( key ) {
     let section = document.createElement( 'section' );
     section.id = 'overlays';
     section.innerHTML = html;
+    setOverlayColours( section );
     section.addEventListener( 'click', event => {
         let button = event.target.closest( '.overlay-toggle' );
         if ( ! button ) {
