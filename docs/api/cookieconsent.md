@@ -22,7 +22,8 @@ ID).
 
 The scripts in `_includes/google-analytics.html` have
 `type="text/plain" data-category="analytics"`, and CookieConsent runs them
-once that category is accepted. A button with
+once that category is accepted. Rejecting analytics later deletes the
+Google Analytics cookies and reloads the page. A button with
 `data-cc="show-preferencesModal"` (e.g. on the privacy page) opens the
 preferences.
 

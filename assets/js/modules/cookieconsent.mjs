@@ -12,7 +12,8 @@
  *
  * The scripts in `_includes/google-analytics.html` have
  * `type="text/plain" data-category="analytics"`, and CookieConsent runs them
- * once that category is accepted. A button with
+ * once that category is accepted. Rejecting analytics later deletes the
+ * Google Analytics cookies and reloads the page. A button with
  * `data-cc="show-preferencesModal"` (e.g. on the privacy page) opens the
  * preferences.
  */
@@ -30,7 +31,15 @@ CookieConsent.run({
             readOnly: true
         },
         performance: {},
-        analytics: {}
+        analytics: {
+            // Rejecting analytics after accepting it deletes the Google Analytics cookies
+            // (_ga and _ga_<id>, on this host: see google-analytics.html), and reloads the
+            // page so that gtag.js stops running.
+            autoClear: {
+                cookies: [ { name: /^_ga/ } ],
+                reloadPage: true
+            }
+        }
     },
     language: {
         default: 'en',

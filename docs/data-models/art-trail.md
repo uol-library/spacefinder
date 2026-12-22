@@ -8,17 +8,9 @@ nav_order: 2
 
 ## Introduction
 
-Each artwork on the public art trail is a schema.org
-[Article](https://schema.org/Article) about the work. Its
-[mainEntity](https://schema.org/mainEntity) is a
-[VisualArtwork](https://schema.org/VisualArtwork), and the work's location
-is a [Place](https://schema.org/Place) in its
-[spatial](https://schema.org/spatial) property.
+Each artwork on the public art trail is a schema.org [Article](https://schema.org/Article) about the work. Its [mainEntity](https://schema.org/mainEntity) is a [VisualArtwork](https://schema.org/VisualArtwork), and the work's location is a [Place](https://schema.org/Place) in its [spatial](https://schema.org/spatial) property.
 
-The Leeds data is in `assets/data/art/data/` in the
-[spacefinder.leeds.ac.uk](https://github.com/uol-library/spacefinder.leeds.ac.uk)
-repository, one file per artwork, and is combined into `data.json`. It was
-put together by hand.
+The Leeds data is in `assets/data/art/data/` in the spacefinder.leeds.ac.uk repository, one file per artwork, and is combined into `data.json`. It was put together by hand.
 
 ## Schema
 
@@ -89,9 +81,7 @@ put together by hand.
 | `contributor` | Optional. A [Person](https://schema.org/Person) or [Organization](https://schema.org/Organization), or an array of them. One with a `description` (such as "Gift of Stanley Burton, 1989") is shown as that description; the rest are listed as collaborators. |
 | `spatial` | Where the work is: its `address` (`streetAddress` says where on campus) and its `geo` coordinates. Coordinates are strings. |
 
-The coordinates are where the work is, which isn't always where people stand
-to look at it. Hermes, for example, is on the wall of the Roger Stevens
-Building above a pond.
+The coordinates are where the work is, which isn't always where people stand to look at it. Some pieces are mounted high on buildings, so you need to be some distance from them to see them properly.
 
 ## The trail route
 
@@ -103,8 +93,7 @@ The walking route is kept separately from the artworks, in the same folder:
 | `shortroute.geojson` | A shorter version, without the Western Campus works and the walk up Woodhouse Lane. |
 | `route.gpx`, `route.kml`, `shortroute.gpx`, `shortroute.kml` | The routes for walking and mapping apps, with a numbered waypoint for each artwork on the route. |
 
-Two scripts in the site repository keep these up to date after a route or an
-artwork changes:
+Two scripts in the site repository keep these up to date after a route or an artwork changes:
 
 - `npm run routeStats` adds statistics to each route's properties:
   `length_m`, `artwork_count` (artworks within 50 m of the line),

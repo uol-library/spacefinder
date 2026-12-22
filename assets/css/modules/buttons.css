@@ -103,7 +103,6 @@
         right: 0;
         top: 0;
         font-family: 'spacefinder';
-        speak: none;
         font-style: normal;
         font-weight: normal;
         font-variant: normal;
@@ -123,7 +122,7 @@
 .info-closebutton {
     float: right;
     margin: 0 0 0 1em;
-    width: 32x;
+    width: 32px;
     height: 32px;
     border-radius: 3px;
     border: 2px solid var(--buttonborder);

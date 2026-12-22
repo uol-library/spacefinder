@@ -12,19 +12,13 @@ Each building is a schema.org [Article](https://schema.org/Article) whose
 [mainEntity](https://schema.org/mainEntity) is the building: a
 [Place](https://schema.org/Place), or one of its more specific types.
 
-The Leeds data is in `assets/data/buildings/` in the
-[spacefinder.leeds.ac.uk](https://github.com/uol-library/spacefinder.leeds.ac.uk)
-repository. It isn't edited by hand: `npm run buildings` builds it from:
+The Leeds data is in `assets/data/buildings/` in the spacefinder.leeds.ac.uk repository. It isn't edited by hand: `npm run buildings` builds it from:
 
 - OpenStreetMap: building outlines, entrances and their access tags;
-- the University's campus map: the departments and services in each
-  building;
-- Wikidata and Wikimedia Commons: a photo of the building, with its credit
-  and licence.
+- the University's campus map: the departments and services in each building;
+- Wikidata and Wikimedia Commons: a photo of the building, with its credit and licence.
 
-It writes one file per building to `data/`, all of them to `data.json`, and
-the photos to `images/`. `data/template.json` is an older template in a
-different format, not a building, so it's left out of `data.json`.
+It writes one file per building to `data/`, all of them to `data.json`, and the photos to `images/`.
 
 ## Schema
 

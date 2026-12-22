@@ -58,6 +58,13 @@ theme.
   without a connection, if the visitor accepts performance cookies. The
   site needs a copy of the theme's `sw.js` at its root. See [Configuration](docs/guides/configuration.md#using-the-app-offline).
   `npm run test:offline` tests it.
+- **Content Security Policy:** `csp` in `_data/config.yml` and the
+  `csp/htaccess.txt` include write a policy for the site's `.htaccess`,
+  covering the CDNs, map tiles and Google Analytics that the theme uses.
+  It is report-only unless `mode: "enforce"` is set, and `sources` adds
+  sources, such as the sites allowed to embed the app. Inline scripts and
+  styles are allowed by hashes, which a script adds after the build. See
+  [Configuration](docs/guides/configuration.md#content-security-policy).
 
 ### Changed
 
@@ -95,6 +102,10 @@ theme.
   HTML is valid until they're loaded, and a button with
   `data-cc="show-preferencesModal"` opens the preferences. The banner no
   longer says that cookies are set automatically for a pilot.
+- **Google Analytics cookies** are set on the site's own host
+  (`cookie_domain: 'none'`), not the parent domain, so browsers no longer
+  refuse attempts on a public suffix such as `ac.uk`. Rejecting analytics
+  after accepting it deletes them and reloads the page.
 - The panel's text is in PT Sans, like the rest of the page, not the map's
   font (Helvetica or Arial). The buttons in the message about the search
   and filters in use are the same size as the text around them.
