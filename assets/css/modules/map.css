@@ -55,12 +55,6 @@
             fill: rgb(var(--place-icon-fill));
         }
     }
-    .locate-control-locate-location {
-        circle {
-            stroke: rgb(var(--person-icon-stroke));
-            fill: rgb(var(--person-icon-fill));
-        }
-    }
     .marker-cluster-small,
     .marker-cluster-medium,
     .marker-cluster-large {
@@ -92,11 +86,5 @@
         stroke: rgb(var(--place-icon-stroke));
         stroke-opacity: 0.6;
         stroke-width: 1px;
-    }
-    .leaflet-container:fullscreen,
-    .leaflet-container:-webkit-full-screen,
-    .leaflet-container.leaflet-pseudo-fullscreen {
-        width:100%!important;
-        height:100%!important;
     }
 }

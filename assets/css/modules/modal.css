@@ -13,14 +13,6 @@
     pointer-events: none;
 }
 
-.dialog-container[aria-hidden='true'] .dialog-content {
-    animation: fade-out 200ms forwards, slide-down 200ms forwards;
-}
-
-.dialog-container[aria-hidden='true'] .dialog-overlay {
-    animation: fade-out 200ms forwards;
-}
-
 .dialog-overlay {
     position: fixed;
     top: 0;
@@ -84,12 +76,6 @@
         margin: 0;
     }
 }
-#feedback-page iframe {
-    width:100%;
-    min-height: 600px;
-    border:0;
-}
-
 @media screen and (min-width: 700px) {
     .dialog-content {
         padding: 2em;
@@ -102,28 +88,8 @@
     }
 }
 
-@keyframes fade-out {
-    from {
-       opacity: 1;
-    }
-    to {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-    }
-    99% {
-        visibility: visible;
-    }
-}
-
 @keyframes slide-up {
     from {
-        transform: translateY(10%);
-    }
-}
-
-@keyframes slide-down {
-    to {
         transform: translateY(10%);
     }
 }
